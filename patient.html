@@ -1,0 +1,1385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SAVE LIFE - Patient Details</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 25px;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #e8f7fa, #f4f8fb);
+        }
+
+        .container {
+            max-width: 950px;
+            margin: auto;
+            background: white;
+            padding: 35px;
+            border-radius: 22px;
+            box-shadow: 0 12px 35px rgba(0,0,0,0.12);
+        }
+
+        h1 {
+            text-align: center;
+            color: #087f8c;
+            font-size: 38px;
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+        /* =====================================
+           AI ASSISTANT
+        ===================================== */
+
+        .ai-assistant {
+            background: linear-gradient(135deg, #eefcff, #f4f0ff);
+            border: 2px solid #b8e9ee;
+            border-radius: 18px;
+            padding: 22px;
+            margin-bottom: 25px;
+        }
+
+        .ai-title {
+            color: #087f8c;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .ai-message {
+            background: white;
+            padding: 14px;
+            border-radius: 12px;
+            margin: 12px 0;
+            color: #444;
+            line-height: 1.6;
+        }
+
+        .ai-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .ai-btn {
+            border: none;
+            padding: 11px 18px;
+            border-radius: 9px;
+            background: #087f8c;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .ai-btn:hover {
+            background: #06656d;
+        }
+
+        .voice-btn {
+            background: #6c5ce7;
+        }
+
+        .voice-btn:hover {
+            background: #5145b8;
+        }
+
+        /* =====================================
+           EMERGENCY
+        ===================================== */
+
+        .emergency-box {
+            background: #fff1f1;
+            border: 2px solid #ff6b6b;
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .emergency-box h2 {
+            color: #c62828;
+            margin-top: 0;
+        }
+
+        .emergency-btn {
+            background: #d90429;
+            color: white;
+            border: none;
+            padding: 14px 25px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .emergency-btn:hover {
+            background: #a90320;
+        }
+
+        .emergency-warning {
+            display: none;
+            margin-top: 15px;
+            padding: 15px;
+            background: #ffe0e0;
+            border-radius: 10px;
+            color: #9b111e;
+            font-weight: bold;
+            line-height: 1.6;
+        }
+
+        /* =====================================
+           SECTIONS
+        ===================================== */
+
+        .section-title {
+            color: #087f8c;
+            border-bottom: 2px solid #e8f7fa;
+            padding-bottom: 8px;
+            margin-top: 28px;
+        }
+
+        form {
+            display: grid;
+            gap: 16px;
+        }
+
+        .row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        label {
+            font-weight: bold;
+            color: #234;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccd6d9;
+            border-radius: 10px;
+            font-size: 15px;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #087f8c;
+            box-shadow: 0 0 0 3px rgba(8,127,140,0.1);
+        }
+
+        textarea {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        .help-text {
+            font-size: 12px;
+            color: #777;
+        }
+
+        .required {
+            color: red;
+        }
+
+        /* =====================================
+           SIMPLE HELP
+        ===================================== */
+
+        .field-help {
+            background: #f4fbfc;
+            padding: 9px 12px;
+            border-radius: 8px;
+            color: #087f8c;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        /* =====================================
+           RISK INFO
+        ===================================== */
+
+        .risk-info {
+            background: #f4fbfc;
+            border-left: 5px solid #087f8c;
+            padding: 18px;
+            border-radius: 10px;
+            line-height: 1.6;
+        }
+
+        .risk-levels {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .risk-box {
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        .safe {
+            background: #dff5e5;
+            color: #16733b;
+        }
+
+        .medium {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .danger {
+            background: #f8d7da;
+            color: #842029;
+        }
+
+        /* =====================================
+           SUBMIT
+        ===================================== */
+
+        .submit-btn {
+            background: #087f8c;
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            width: 240px;
+            margin: 15px auto;
+        }
+
+        .submit-btn:hover {
+            background: #06656d;
+        }
+
+        /* =====================================
+           LINKS
+        ===================================== */
+
+        .links {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .link-btn {
+            display: inline-block;
+            margin: 7px;
+            padding: 11px 18px;
+            background: #087f8c;
+            color: white;
+            text-decoration: none;
+            border-radius: 9px;
+            font-weight: bold;
+        }
+
+        .link-btn:hover {
+            background: #06656d;
+        }
+
+        .emergency-vehicle-btn {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 14px 25px;
+            background: #d32f2f;
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .emergency-vehicle-btn:hover {
+            background: #b71c1c;
+            transform: translateY(-2px);
+        }
+
+        /* =====================================
+           MOBILE
+        ===================================== */
+
+        @media(max-width:700px) {
+
+            body {
+                padding: 12px;
+            }
+
+            .container {
+                padding: 20px;
+            }
+
+            .row {
+                grid-template-columns: 1fr;
+            }
+
+            .submit-btn {
+                width: 100%;
+            }
+
+            .ai-buttons {
+                flex-direction: column;
+            }
+
+            .ai-btn {
+                width: 100%;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+<div class="container">
+
+    <!-- =====================================
+         TITLE
+    ====================================== -->
+
+    <h1>🩺 SAVE LIFE</h1>
+
+    <div class="subtitle">
+        Patient Health Details & AI Risk Analysis
+    </div>
+
+
+    <!-- =====================================
+         AI ASSISTANT
+    ====================================== -->
+
+    <div class="ai-assistant">
+
+        <div class="ai-title">
+            🤖 AI Patient Assistant
+        </div>
+
+        <div class="ai-message" id="aiMessage">
+
+            👋 Hello! I am your SAVE LIFE assistant.
+
+            <br><br>
+
+            I can help you understand the form.
+
+            <br>
+
+            You can also use 🎤 Voice Help.
+
+        </div>
+
+        <div class="ai-buttons">
+
+            <button
+                type="button"
+                class="ai-btn"
+                onclick="startAIHelp()">
+
+                🤖 Start AI Help
+
+            </button>
+
+            <button
+                type="button"
+                class="ai-btn voice-btn"
+                onclick="startVoiceHelp()">
+
+                🎤 Voice Help
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================
+         EMERGENCY
+    ====================================== -->
+
+    <div class="emergency-box">
+
+        <h2>🚨 Emergency Assistance</h2>
+
+        <p>
+            Are you experiencing a serious or life-threatening
+            medical problem?
+        </p>
+
+        <button
+            type="button"
+            class="emergency-btn"
+            onclick="showEmergency()">
+
+            🚨 I Need Emergency Help
+
+        </button>
+
+        <div
+            id="emergencyWarning"
+            class="emergency-warning">
+
+            🚨 <strong>EMERGENCY WARNING</strong>
+
+            <br><br>
+
+            If you have severe difficulty breathing,
+            severe chest pain, unconsciousness,
+            uncontrolled bleeding, or another
+            life-threatening emergency, seek
+            immediate professional medical help.
+
+            <br><br>
+
+            This website cannot replace emergency
+            medical services.
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================
+         PATIENT FORM
+    ====================================== -->
+
+    <form
+        action="/patient"
+        method="POST"
+        enctype="multipart/form-data">
+
+
+        <!-- =====================================
+             BASIC DETAILS
+        ====================================== -->
+
+        <h3 class="section-title">
+            👤 Basic Details
+        </h3>
+
+
+        <div class="row">
+
+            <div class="field">
+
+                <label>
+                    Patient Name
+                    <span class="required">*</span>
+                </label>
+
+                <input
+                    type="text"
+                    id="patient_name"
+                    name="patient_name"
+                    placeholder="Enter patient name"
+                    required>
+
+            </div>
+
+
+            <div class="field">
+
+                <label>
+                    Phone Number
+                    <span class="required">*</span>
+                </label>
+
+                <input
+                    type="tel"
+                    id="phone"
+                    name="phone"
+                    placeholder="Enter phone number"
+                    required>
+
+            </div>
+
+        </div>
+
+
+        <div class="row">
+
+            <div class="field">
+
+                <label>
+                    Age
+                    <span class="required">*</span>
+                </label>
+
+                <input
+                    type="number"
+                    id="age"
+                    name="age"
+                    min="1"
+                    max="120"
+                    placeholder="Enter age"
+                    required>
+
+                <div class="field-help">
+
+                    🤖 AI Help: Enter the patient's age
+                    in years.
+
+                </div>
+
+            </div>
+
+
+            <div class="field">
+
+                <label>
+                    Gender
+                    <span class="required">*</span>
+                </label>
+
+                <select
+                    id="gender"
+                    name="gender"
+                    onchange="togglePregnancy()"
+                    required>
+
+                    <option value="">
+                        Select Gender
+                    </option>
+
+                    <option value="Male">
+                        Male
+                    </option>
+
+                    <option value="Female">
+                        Female
+                    </option>
+
+                    <option value="Other">
+                        Other
+                    </option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+
+        <!-- =====================================
+             FAMILY DETAILS
+        ====================================== -->
+
+        <h3 class="section-title">
+            👨‍👩‍👧 Family Details
+        </h3>
+
+
+        <div class="row">
+
+            <div class="field">
+
+                <label>
+                    Marital Status
+                </label>
+
+                <select
+                    id="marital_status"
+                    name="marital_status"
+                    onchange="toggleChildren()">
+
+                    <option value="">
+                        Select
+                    </option>
+
+                    <option value="Married">
+                        Married
+                    </option>
+
+                    <option value="Unmarried">
+                        Unmarried
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div
+                class="field"
+                id="children_div"
+                style="display:none;">
+
+                <label>
+                    Number of Children
+                </label>
+
+                <input
+                    type="number"
+                    id="children"
+                    name="children"
+                    min="0"
+                    placeholder="Enter number">
+
+            </div>
+
+        </div>
+
+
+        <div class="field">
+
+            <label>
+                Parent / Guardian Name
+            </label>
+
+            <input
+                type="text"
+                name="guardian_name"
+                placeholder="Enter parent or guardian name">
+
+        </div>
+
+
+        <!-- =====================================
+             PREGNANCY
+        ====================================== -->
+
+        <div
+            class="field"
+            id="pregnancy_div"
+            style="display:none;">
+
+            <label>
+                Pregnancy Status
+            </label>
+
+            <select name="pregnancy">
+
+                <option value="">
+                    Select
+                </option>
+
+                <option value="Yes">
+                    Yes
+                </option>
+
+                <option value="No">
+                    No
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <!-- =====================================
+             HEALTH INFORMATION
+        ====================================== -->
+
+        <h3 class="section-title">
+            🩺 Health Information
+        </h3>
+
+
+        <div class="row">
+
+            <div class="field">
+
+                <label>
+                    Body Temperature (°C)
+                    <span class="required">*</span>
+                </label>
+
+                <input
+                    type="number"
+                    id="temperature"
+                    name="temperature"
+                    step="0.1"
+                    min="30"
+                    max="45"
+                    placeholder="Example: 37.0"
+                    required>
+
+                <div class="field-help">
+
+                    🤖 AI Help: Enter the temperature
+                    shown by the thermometer.
+
+                </div>
+
+            </div>
+
+
+            <div class="field">
+
+                <label>
+                    Symptom Severity
+                    <span class="required">*</span>
+                </label>
+
+                <select
+                    id="severity"
+                    name="severity"
+                    required>
+
+                    <option value="">
+                        Select Severity
+                    </option>
+
+                    <option value="1">
+                        1 - Mild
+                    </option>
+
+                    <option value="2">
+                        2 - Moderate
+                    </option>
+
+                    <option value="3">
+                        3 - Severe
+                    </option>
+
+                </select>
+
+                <div class="field-help">
+
+                    🟢 Mild = small discomfort<br>
+                    🟡 Moderate = noticeable problem<br>
+                    🔴 Severe = very serious symptoms
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =====================================
+             DURATION
+        ====================================== -->
+
+        <div class="field">
+
+            <label>
+
+                How many days have you been suffering?
+
+                <span class="required">*</span>
+
+            </label>
+
+            <input
+                type="number"
+                id="duration_days"
+                name="duration_days"
+                min="0"
+                max="3650"
+                placeholder="Example: 5"
+                required>
+
+            <div class="field-help">
+
+                🤖 AI Help: Enter the number of days
+                since your symptoms started.
+
+            </div>
+
+        </div>
+
+
+        <!-- =====================================
+             SYMPTOMS
+        ====================================== -->
+
+        <div class="field">
+
+            <label>
+
+                Health Problem / Symptoms
+
+                <span class="required">*</span>
+
+            </label>
+
+            <textarea
+                id="problem"
+                name="problem"
+                placeholder="Example: fever, headache, cough, stomach pain..."
+                required></textarea>
+
+            <div class="field-help">
+
+                🤖 AI Help: Describe what you are feeling
+                in your own words.
+
+                <br><br>
+
+                Example:
+
+                <strong>
+                    "I have fever and headache for 3 days."
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <!-- =====================================
+             PREVIOUS INFORMATION
+        ====================================== -->
+
+        <h3 class="section-title">
+
+            📋 Previous Medical Information
+
+        </h3>
+
+
+        <div class="row">
+
+            <div class="field">
+
+                <label>
+                    Previous Reports
+                </label>
+
+                <input
+                    type="text"
+                    name="previous_reports"
+                    placeholder="Type No if there are none">
+
+            </div>
+
+
+            <div class="field">
+
+                <label>
+                    Previous Medicines
+                </label>
+
+                <input
+                    type="text"
+                    id="previous_medicines"
+                    name="previous_medicines"
+                    placeholder="Type No if there are none">
+
+            </div>
+
+        </div>
+
+
+        <!-- =====================================
+             FILE UPLOAD
+        ====================================== -->
+
+        <div class="field">
+
+            <label>
+                📎 Upload Previous Medical Report
+            </label>
+
+            <input
+                type="file"
+                name="medical_report_file"
+                accept=".pdf,.jpg,.jpeg,.png">
+
+            <span class="help-text">
+
+                Accepted: PDF, JPG, JPEG, PNG
+
+            </span>
+
+        </div>
+
+
+        <!-- =====================================
+             AI RISK INFORMATION
+        ====================================== -->
+
+        <div class="risk-info">
+
+            <strong>
+                🤖 AI Risk Analysis
+            </strong>
+
+            <p>
+
+                Your entered information will be
+                analyzed by the Machine Learning model.
+
+            </p>
+
+
+            <div class="risk-levels">
+
+                <span class="risk-box safe">
+
+                    🟢 Safe 
+                    </span>
+
+
+                <span class="risk-box medium">
+
+                    🟡 Medium
+
+                </span>
+
+
+                <span class="risk-box danger">
+
+                    🔴 Danger
+
+                </span>
+
+            </div>
+
+
+            <p>
+
+                <small>
+
+                    ⚠️ This is an educational project.
+                    The AI result does not replace
+                    professional medical diagnosis.
+
+                </small>
+
+            </p>
+
+        </div>
+
+
+        <!-- =====================================
+             SUBMIT
+        ====================================== -->
+
+        <button
+            class="submit-btn"
+            type="submit">
+
+            🔍 Analyze & Submit
+
+        </button>
+
+
+    </form>
+
+
+    <!-- =====================================
+         LINKS
+    ====================================== -->
+
+    <div class="links">
+
+        <a
+            class="link-btn"
+            href="/analytics">
+
+            📊 Dataset Analysis
+
+        </a>
+
+
+        <a
+            class="link-btn"
+            href="/appointment">
+
+            📅 Book Appointment
+
+        </a>
+
+
+        <a
+            href="/emergency-vehicle"
+            class="emergency-vehicle-btn">
+
+            🚑 Book Emergency Vehicle
+
+        </a>
+
+
+        <a
+            class="link-btn"
+            href="/">
+
+            🏠 Home
+
+        </a>
+
+    </div>
+
+</div>
+
+
+<script>
+
+/* ==========================================
+   TOGGLE CHILDREN
+========================================== */
+
+function toggleChildren() {
+
+    let status =
+        document.getElementById(
+            "marital_status"
+        ).value;
+
+    let div =
+        document.getElementById(
+            "children_div"
+        );
+
+    let input =
+        document.getElementById(
+            "children"
+        );
+
+
+    if (status === "Married") {
+
+        div.style.display = "flex";
+
+        input.required = true;
+
+    }
+
+    else {
+
+        div.style.display = "none";
+
+        input.required = false;
+
+        input.value = "";
+
+    }
+
+}
+
+
+/* ==========================================
+   TOGGLE PREGNANCY
+========================================== */
+
+function togglePregnancy() {
+
+    let gender =
+        document.getElementById(
+            "gender"
+        ).value;
+
+    let div =
+        document.getElementById(
+            "pregnancy_div"
+        );
+
+
+    if (gender === "Female") {
+
+        div.style.display = "flex";
+
+    }
+
+    else {
+
+        div.style.display = "none";
+
+    }
+
+}
+
+
+/* ==========================================
+   EMERGENCY WARNING
+========================================== */
+
+function showEmergency() {
+
+    let warning =
+        document.getElementById(
+            "emergencyWarning"
+        );
+
+
+    if (
+        warning.style.display === "block"
+    ) {
+
+        warning.style.display = "none";
+
+    }
+
+    else {
+
+        warning.style.display = "block";
+
+        warning.scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+        });
+
+    }
+
+}
+
+
+/* ==========================================
+   AI ASSISTANT
+========================================== */
+
+function startAIHelp() {
+
+    let message =
+        document.getElementById(
+            "aiMessage"
+        );
+
+
+    message.innerHTML =
+
+        "🤖 <strong>Let's fill the form together!</strong><br><br>" +
+
+        "1️⃣ Enter your name and phone number.<br>" +
+
+        "2️⃣ Enter your age and select your gender.<br>" +
+
+        "3️⃣ Enter your body temperature from a thermometer.<br>" +
+
+        "4️⃣ Select how severe your symptoms are.<br>" +
+
+        "5️⃣ Enter how many days you have had the symptoms.<br>" +
+
+        "6️⃣ Describe your symptoms in your own words.<br>" +
+
+        "7️⃣ Enter previous medicines/reports if you have them.<br><br>" +
+
+        "💡 You can use the 🎤 Voice Help button if you prefer speaking.";
+
+}
+
+
+/* ==========================================
+   VOICE ASSISTANT
+========================================== */
+
+function startVoiceHelp() {
+
+    let message =
+        document.getElementById(
+            "aiMessage"
+        );
+
+
+    if (
+        !(
+            "webkitSpeechRecognition"
+            in window
+        )
+        &&
+        !(
+            "SpeechRecognition"
+            in window
+        )
+    ) {
+
+        message.innerHTML =
+
+            "⚠️ Voice recognition is not supported " +
+
+            "by this browser. Please use Google Chrome " +
+
+            "or enter the information manually.";
+
+        return;
+
+    }
+
+
+    const SpeechRecognition =
+        window.SpeechRecognition ||
+        window.webkitSpeechRecognition;
+
+
+    const recognition =
+        new SpeechRecognition();
+
+
+    recognition.lang = "en-IN";
+
+    recognition.continuous = false;
+
+    recognition.interimResults = false;
+
+
+    message.innerHTML =
+
+        "🎤 <strong>Listening...</strong><br><br>" +
+
+        "Please say your symptoms or describe " +
+
+        "your health problem.";
+
+
+    recognition.start();
+
+
+    recognition.onresult =
+        function(event) {
+
+            let text =
+                event
+                    .results[0][0]
+                    .transcript;
+
+
+            document.getElementById(
+                "problem"
+            ).value = text;
+
+
+            message.innerHTML =
+
+                "🤖 I heard:<br><br>" +
+
+                "<strong>" +
+
+                text +
+
+                "</strong><br><br>" +
+
+                "Please check the information before submitting.";
+
+        };
+
+
+    recognition.onerror =
+        function() {
+
+            message.innerHTML =
+
+                "⚠️ I could not hear you clearly. " +
+
+                "Please try the 🎤 Voice Help button again.";
+
+        };
+
+}
+
+
+/* ==========================================
+   AUTOMATIC EMERGENCY SYMPTOM CHECK
+========================================== */
+
+document
+    .getElementById("problem")
+    .addEventListener(
+        "input",
+        function() {
+
+            let text =
+                this.value.toLowerCase();
+
+
+            let emergencyWords = [
+
+                "difficulty breathing",
+
+                "can't breathe",
+
+                "cannot breathe",
+
+                "severe chest pain",
+
+                "chest pain",
+
+                "unconscious",
+
+                "not breathing",
+
+                "heavy bleeding",
+
+                "uncontrolled bleeding",
+
+                "seizure"
+
+            ];
+
+
+            let found = false;
+
+
+            for (
+                let word of emergencyWords
+            ) {
+
+                if (
+                    text.includes(word)
+                ) {
+
+                    found = true;
+
+                    break;
+
+                }
+
+            }
+
+
+            if (found) {
+
+                let warning =
+                    document.getElementById(
+                        "emergencyWarning"
+                    );
+
+
+                warning.style.display =
+                    "block";
+
+
+                warning.innerHTML =
+
+                    "🚨 <strong>PLEASE SEEK IMMEDIATE MEDICAL HELP</strong>" +
+
+                    "<br><br>" +
+
+                    "Your description contains a symptom " +
+
+                    "that may require urgent professional attention." +
+
+                    "<br><br>" +
+
+                    "Do not rely on this website or AI for " +
+
+                    "emergency diagnosis.";
+
+            }
+
+        }
+    );
+
+</script>
+
+
+</body>
+</html>

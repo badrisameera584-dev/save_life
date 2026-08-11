@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Emergency Vehicle Booking | SAVE LIFE</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+
+            font-family: Arial, sans-serif;
+
+            min-height: 100vh;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #fff5f5,
+                    #ffe5e5,
+                    #ffffff
+                );
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            padding: 30px;
+        }
+
+
+        .container {
+
+            width: 100%;
+
+            max-width: 850px;
+
+            background: white;
+
+            border-radius: 25px;
+
+            padding: 35px;
+
+            box-shadow:
+                0 15px 50px
+                rgba(150, 0, 0, 0.15);
+        }
+
+
+        .header {
+
+            text-align: center;
+
+            margin-bottom: 30px;
+        }
+
+
+        .ambulance {
+
+            font-size: 65px;
+
+            margin-bottom: 10px;
+        }
+
+
+        h1 {
+
+            color: #c62828;
+
+            font-size: 32px;
+
+            margin-bottom: 10px;
+        }
+
+
+        .subtitle {
+
+            color: #666;
+
+            font-size: 16px;
+        }
+
+
+        .emergency-box {
+
+            background: #fff0f0;
+
+            border-left: 6px solid #e53935;
+
+            padding: 18px;
+
+            border-radius: 12px;
+
+            margin-bottom: 25px;
+
+            color: #8e0000;
+
+            line-height: 1.6;
+        }
+
+
+        .form-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+            gap: 20px;
+        }
+
+
+        .form-group {
+
+            display: flex;
+
+            flex-direction: column;
+        }
+
+
+        .full {
+
+            grid-column: 1 / -1;
+        }
+
+
+        label {
+
+            font-weight: bold;
+
+            color: #333;
+
+            margin-bottom: 8px;
+        }
+
+
+        input,
+        select,
+        textarea {
+
+            width: 100%;
+
+            padding: 13px;
+
+            border: 1px solid #ddd;
+
+            border-radius: 10px;
+
+            font-size: 15px;
+
+            outline: none;
+
+            transition: 0.3s;
+        }
+
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+
+            border-color: #e53935;
+
+            box-shadow:
+                0 0 0 3px
+                rgba(229, 57, 53, 0.1);
+        }
+
+
+        textarea {
+
+            resize: vertical;
+
+            min-height: 100px;
+        }
+
+
+        .vehicle-options {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 12px;
+
+            margin-top: 5px;
+        }
+
+
+        .vehicle-card {
+
+            border: 2px solid #eee;
+
+            padding: 15px;
+
+            border-radius: 12px;
+
+            text-align: center;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+        }
+
+
+        .vehicle-card:hover {
+
+            border-color: #e53935;
+
+            background: #fff5f5;
+        }
+
+
+        .vehicle-card input {
+
+            width: auto;
+
+            margin-bottom: 8px;
+        }
+
+
+        .vehicle-icon {
+
+            font-size: 35px;
+
+            display: block;
+
+            margin-bottom: 5px;
+        }
+
+
+        .book-btn {
+
+            width: 100%;
+
+            border: none;
+
+            padding: 16px;
+
+            margin-top: 25px;
+
+            border-radius: 12px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #d32f2f,
+                    #b71c1c
+                );
+
+            color: white;
+
+            font-size: 18px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+        }
+
+
+        .book-btn:hover {
+
+            transform: translateY(-2px);
+
+            box-shadow:
+                0 8px 20px
+                rgba(183, 28, 28, 0.3);
+        }
+
+
+        .back-btn {
+
+            display: block;
+
+            text-align: center;
+
+            margin-top: 18px;
+
+            text-decoration: none;
+
+            color: #555;
+
+            font-weight: bold;
+        }
+
+
+        .back-btn:hover {
+
+            color: #d32f2f;
+        }
+
+
+        .note {
+
+            margin-top: 20px;
+
+            padding: 15px;
+
+            background: #fff8e1;
+
+            border-radius: 10px;
+
+            color: #6d4c00;
+
+            font-size: 14px;
+
+            line-height: 1.5;
+        }
+
+
+        @media(max-width: 650px) {
+
+            .form-grid {
+
+                grid-template-columns: 1fr;
+            }
+
+
+            .vehicle-options {
+
+                grid-template-columns: 1fr;
+            }
+
+
+            .container {
+
+                padding: 22px;
+            }
+
+
+            h1 {
+
+                font-size: 26px;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+<div class="container">
+
+
+    <div class="header">
+
+        <div class="ambulance">
+            🚑
+        </div>
+
+        <h1>
+            Emergency Vehicle Booking
+        </h1>
+
+        <p class="subtitle">
+            SAVE LIFE Emergency Transportation Service
+        </p>
+
+    </div>
+
+
+    <div class="emergency-box">
+
+        <strong>🚨 Emergency Service</strong>
+
+        <br>
+
+        If the patient is experiencing a serious
+        or life-threatening emergency, seek immediate
+        professional emergency assistance.
+
+        <br>
+
+        This booking form is for requesting
+        emergency transportation.
+        
+    </div>
+
+
+    <form
+        action="/emergency-vehicle"
+        method="POST"
+    >
+
+
+        <div class="form-grid">
+
+
+            <!-- PATIENT NAME -->
+
+            <div class="form-group">
+
+                <label for="patient_name">
+                    👤 Patient Name
+                </label>
+
+                <input
+                    type="text"
+                    id="patient_name"
+                    name="patient_name"
+                    placeholder="Enter patient name"
+                    required
+                >
+
+            </div>
+
+
+            <!-- PHONE -->
+
+            <div class="form-group">
+
+                <label for="phone">
+                    📞 Contact Number
+                </label>
+
+                <input
+                    type="tel"
+                    id="phone"
+                    name="phone"
+                    placeholder="Enter contact number"
+                    required
+                >
+
+            </div>
+
+
+            <!-- VEHICLE -->
+
+            <div class="form-group full">
+
+                <label>
+                    🚑 Select Emergency Vehicle
+                </label>
+
+
+                <div class="vehicle-options">
+
+
+                    <label class="vehicle-card">
+
+                        <input
+                            type="radio"
+                            name="vehicle_type"
+                            value="Ambulance"
+                            required
+                        >
+
+                        <span class="vehicle-icon">
+                            🚑
+                        </span>
+
+                        <strong>
+                            Ambulance
+                        </strong>
+
+                        <br>
+
+                        <small>
+                            General emergency transport
+                        </small>
+
+                    </label>
+
+
+                    <label class="vehicle-card">
+
+                        <input
+                            type="radio"
+                            name="vehicle_type"
+                            value="Advanced Life Support Ambulance"
+                        >
+
+                        <span class="vehicle-icon">
+                            🏥
+                        </span>
+
+                        <strong>
+                            Advanced Life Support
+                        </strong>
+
+                        <br>
+
+                        <small>
+                            Critical patient support
+                        </small>
+
+                    </label>
+
+
+                    <label class="vehicle-card">
+
+                        <input
+                            type="radio"
+                            name="vehicle_type"
+                            value="Patient Transport Vehicle"
+                        >
+
+                        <span class="vehicle-icon">
+                            🚐
+                        </span>
+
+                        <strong>
+                            Patient Transport
+                        </strong>
+
+                        <br>
+
+                        <small>
+                            Non-critical transportation
+                        </small>
+
+                    </label>
+
+
+                </div>
+
+            </div>
+
+
+            <!-- PICKUP -->
+
+            <div class="form-group">
+
+                <label for="pickup_location">
+                    📍 Pickup Location
+                </label>
+
+                <input
+                    type="text"
+                    id="pickup_location"
+                    name="pickup_location"
+                    placeholder="Enter pickup location"
+                    required
+                >
+
+            </div>
+
+
+            <!-- DESTINATION -->
+
+            <div class="form-group">
+
+                <label for="destination">
+                    🏥 Destination Hospital
+                </label>
+
+                <input
+                    type="text"
+                    id="destination"
+                    name="destination"
+                    placeholder="Enter hospital name"
+                    required
+                >
+
+            </div>
+
+
+            <!-- DATE -->
+
+            <div class="form-group">
+
+                <label for="booking_date">
+                    📅 Date
+                </label>
+
+                <input
+                    type="date"
+                    id="booking_date"
+                    name="booking_date"
+                    required
+                >
+
+            </div>
+
+
+            <!-- TIME -->
+
+            <div class="form-group">
+
+                <label for="booking_time">
+                    ⏰ Time
+                </label>
+
+                <input
+                    type="time"
+                    id="booking_time"
+                    name="booking_time"
+                    required
+                >
+
+            </div>
+
+
+            <!-- REASON -->
+
+            <div class="form-group full">
+
+                <label for="emergency_reason">
+                    📝 Emergency Details
+                </label>
+
+                <textarea
+                    id="emergency_reason"
+                    name="emergency_reason"
+                    placeholder="Briefly describe the emergency..."
+                    required
+                ></textarea>
+
+            </div>
+
+
+        </div>
+
+
+        <button
+            type="submit"
+            class="book-btn"
+        >
+
+            🚑 BOOK EMERGENCY VEHICLE
+
+        </button>
+
+
+    </form>
+
+
+    <a
+        href="/patient"
+        class="back-btn"
+    >
+
+        ← Back to Patient Page
+
+    </a>
+
+
+    <div class="note">
+
+        ⚠️ <strong>Important:</strong>
+
+        This website does not replace emergency
+        medical services. If someone is in immediate
+        danger, contact your local emergency service
+        or seek urgent medical attention.
+
+    </div>
+
+
+</div>
+
+</body>
+
+</html>

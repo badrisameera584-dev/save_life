@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SAVE LIFE - Medical Healthcare</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f8fb;
+            color: #333;
+        }
+
+        /* =========================
+           NAVIGATION
+        ========================= */
+
+        nav {
+            height: 70px;
+            background: white;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 0 6%;
+
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            color: #087f8c;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #087f8c;
+        }
+
+
+        /* =========================
+           HERO
+        ========================= */
+
+        .hero {
+
+            min-height: 570px;
+
+            background-image:
+                linear-gradient(
+                    rgba(0, 40, 50, 0.65),
+                    rgba(0, 40, 50, 0.65)
+                ),
+                url("https://images.unsplash.com/photo-1586773860418-d37222d8fce3?auto=format&fit=crop&w=1800&q=80");
+
+            background-size: cover;
+            background-position: center;
+
+            display: flex;
+            align-items: center;
+
+            padding: 60px 8%;
+        }
+
+        .hero-content {
+            color: white;
+            max-width: 700px;
+        }
+
+        .hero-content h1 {
+            font-size: 55px;
+            line-height: 1.15;
+            margin-bottom: 20px;
+        }
+
+        .hero-content p {
+            font-size: 20px;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+
+        /* =========================
+           BUTTONS
+        ========================= */
+
+        .buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 15px 25px;
+            border-radius: 10px;
+
+            text-decoration: none;
+
+            font-weight: bold;
+
+            display: inline-block;
+
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+        }
+
+        .primary {
+            background: #087f8c;
+            color: white;
+        }
+
+        .appointment {
+            background: white;
+            color: #087f8c;
+        }
+
+        .voice {
+            background: #f1a928;
+            color: black;
+        }
+
+
+        /* =========================
+           FEATURES
+        ========================= */
+
+        .features {
+
+            padding: 55px 7%;
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 25px;
+        }
+
+        .feature-card {
+
+            background: white;
+
+            padding: 30px;
+
+            border-radius: 18px;
+
+            text-align: center;
+
+            box-shadow:
+                0 5px 20px
+                rgba(0, 0, 0, 0.08);
+
+            transition: 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-card .icon {
+            font-size: 45px;
+        }
+
+        .feature-card h2 {
+
+            margin: 15px 0 10px;
+
+            color: #087f8c;
+        }
+
+        .feature-card p {
+
+            color: #555;
+
+            line-height: 1.5;
+        }
+
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        footer {
+
+            background: #12343b;
+
+            color: white;
+
+            text-align: center;
+
+            padding: 25px;
+
+            line-height: 1.6;
+        }
+
+
+        /* =========================
+           MOBILE
+        ========================= */
+
+        @media(max-width: 700px) {
+
+            nav {
+                padding: 0 20px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero {
+                padding: 50px 25px;
+            }
+
+            .hero-content h1 {
+                font-size: 38px;
+            }
+
+            .hero-content p {
+                font-size: 17px;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+
+            .buttons {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .btn {
+                width: 230px;
+                text-align: center;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     NAVIGATION
+========================= -->
+
+<nav>
+
+    <div class="logo">
+        ❤️ SAVE LIFE
+    </div>
+
+
+    <div class="nav-links">
+
+        <a href="/">
+            Home
+        </a>
+
+        <a href="/patient">
+            Patient
+        </a>
+
+        <!-- IMPORTANT -->
+        <a href="/doctor-login">
+            Doctors
+        </a>
+
+        <a href="/appointment">
+            Appointment
+        </a>
+
+        <a href="tel:108">
+            Emergency
+        </a>
+
+    </div>
+
+</nav>
+
+
+<!-- =========================
+     HERO SECTION
+========================= -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <h1>
+            Smart Healthcare.<br>
+            Simple. Accessible.
+        </h1>
+
+
+        <p>
+            Welcome to SAVE LIFE — Be Happy,
+            we are here to help you with your
+            health and support you when you need it.
+            Together, we can save a life. 🤝❤️
+        </p>
+
+
+        <div class="buttons">
+
+            <!-- Patient -->
+
+            <a
+                href="/patient"
+                class="btn primary"
+            >
+                🩺 Start Health Check
+            </a>
+
+
+            <!-- Appointment -->
+
+            <a
+                href="/appointment"
+                class="btn appointment"
+            >
+                📅 Book Appointment
+            </a>
+
+
+            <!-- Voice -->
+
+            <a
+                href="#"
+                class="btn voice"
+                onclick="startVoice(event)"
+            >
+                🎙️ AI Voice Mode
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     FEATURES
+========================= -->
+
+<section class="features">
+
+
+    <!-- Multilingual -->
+
+    <div class="feature-card">
+
+        <div class="icon">
+            🌐
+        </div>
+
+        <h2>
+            Multilingual AI
+        </h2>
+
+        <p>
+            Support for English, Telugu and Hindi
+            to make healthcare accessible.
+        </p>
+
+    </div>
+
+
+    <!-- Risk -->
+
+    <div class="feature-card">
+
+        <div class="icon">
+            🧠
+        </div>
+
+        <h2>
+            Risk Analysis
+        </h2>
+
+        <p>
+            AI-powered health risk analysis to help
+            identify whether a patient's condition
+            may require further medical attention.
+        </p>
+
+    </div>
+
+
+    <!-- Emergency -->
+
+    <div class="feature-card">
+
+        <div class="icon">
+            🚑
+        </div>
+
+        <h2>
+            Emergency Help
+        </h2>
+
+        <p>
+            Quick access to emergency healthcare
+            assistance when needed.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer>
+
+    <p>
+        © 2026 SAVE LIFE | AI Healthcare Project
+    </p>
+
+    <p>
+        This application is a student healthcare
+        support prototype and does not replace
+        professional medical advice.
+    </p>
+
+</footer>
+
+
+<!-- =========================
+     JAVASCRIPT
+========================= -->
+
+<script>
+
+function startVoice(event) {
+
+    event.preventDefault();
+
+    const SpeechRecognition =
+        window.SpeechRecognition ||
+        window.webkitSpeechRecognition;
+
+    if (!SpeechRecognition) {
+
+        alert(
+            "Voice recognition is not supported in this browser."
+        );
+
+        return;
+    }
+
+
+    const recognition =
+        new SpeechRecognition();
+
+
+    recognition.lang = "en-IN";
+
+
+    recognition.start();
+
+
+    recognition.onstart = function () {
+
+        alert(
+            "🎙️ Voice mode activated. Please speak."
+        );
+
+    };
+
+
+    recognition.onresult = function (event) {
+
+        const text =
+            event.results[0][0].transcript;
+
+
+        alert(
+            "You said: " + text
+        );
+
+    };
+
+
+    recognition.onerror = function () {
+
+        alert(
+            "Sorry, I could not understand your voice."
+        );
+
+    };
+
+}
+
+</script>
+
+
+</body>
+
+</html>
