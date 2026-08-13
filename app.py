@@ -1918,17 +1918,22 @@ def patient_details(
 # RUN
 # ============================================================
 
+import os
+
 if __name__ == "__main__":
 
     print("")
     print("======================================")
     print("🩺 SAVE LIFE MEDICAL SYSTEM")
     print("======================================")
-    print("🌐 http://127.0.0.1:5000")
     print("👨‍⚕️ Doctor ID: doctor")
     print("🔐 Password: 1234")
     print("======================================")
 
+    port = int(os.environ.get("PORT", 5000))
+
     app.run(
-        debug=True
+        host="0.0.0.0",
+        port=port,
+        debug=False
     )
