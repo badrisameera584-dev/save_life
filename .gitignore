@@ -1,0 +1,29 @@
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+.env/
+
+# Database files
+*.db
+*.sqlite3
+
+# Model and binary artifacts
+*.pkl
+*.joblib
+
+# Uploads and runtime files
+uploads/
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# VS Code
+.vscode/

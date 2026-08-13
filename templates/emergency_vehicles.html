@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Emergency Vehicle Requests | SAVE LIFE</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #f8fafc, #eef4f8);
+            padding: 24px;
+            color: #333;
+        }
+
+        .page {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 32px;
+            color: #c62828;
+        }
+
+        .header p {
+            margin: 4px 0 0;
+            color: #555;
+        }
+
+        .actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 16px;
+        }
+
+        .button,
+        .back-link {
+            display: inline-block;
+            text-decoration: none;
+            padding: 12px 20px;
+            border-radius: 10px;
+            font-weight: bold;
+        }
+
+        .button {
+            background: #d32f2f;
+            color: white;
+        }
+
+        .button:hover,
+        .back-link:hover {
+            opacity: 0.95;
+        }
+
+        .back-link {
+            background: #fff;
+            border: 1px solid #ccc;
+            color: #444;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+            background: white;
+            border-radius: 18px;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.08);
+            padding: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 720px;
+        }
+
+        th,
+        td {
+            text-align: left;
+            padding: 14px 16px;
+            border-bottom: 1px solid #edf2f7;
+        }
+
+        th {
+            background: #f5f7fb;
+            color: #555;
+            font-weight: 700;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .status {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 12px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .status-requested {
+            background: #fff5f5;
+            color: #c62828;
+        }
+
+        .status-booked {
+            background: #e8f7e9;
+            color: #2e7d32;
+        }
+
+        .empty-state {
+            padding: 40px;
+            text-align: center;
+            color: #555;
+        }
+
+        .empty-state strong {
+            display: block;
+            margin-bottom: 12px;
+            font-size: 20px;
+        }
+
+        @media (max-width: 780px) {
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .actions {
+                width: 100%;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="page">
+
+        <div class="header">
+            <div>
+                <h1>Emergency Vehicle Requests</h1>
+                <p>Review and manage recent emergency transport bookings.</p>
+            </div>
+            <div class="actions">
+                <a class="button" href="/emergency-vehicle">New Booking</a>
+                <a class="back-link" href="/patient">Back to Patient Page</a>
+            </div>
+        </div>
+
+        <div class="table-wrap">
+            {% if vehicles %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Patient</th>
+                        <th>Contact</th>
+                        <th>Vehicle</th>
+                        <th>From</th>
+                        <th>To</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for vehicle in vehicles %}
+                    <tr>
+                        <td>{{ vehicle[0] }}</td>
+                        <td>{{ vehicle[1] }}</td>
+                        <td>{{ vehicle[2] }}</td>
+                        <td>{{ vehicle[3] }}</td>
+                        <td>{{ vehicle[4] }}</td>
+                        <td>{{ vehicle[5] }}</td>
+                        <td>{{ vehicle[6] }}</td>
+                        <td>{{ vehicle[7] }}</td>
+                        <td>
+                            <span class="status status-requested">{{ vehicle[9] }}</span>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <div class="empty-state">
+                <strong>No emergency vehicle requests yet.</strong>
+                <p>Submit a new request using the booking form.</p>
+            </div>
+            {% endif %}
+        </div>
+
+    </div>
+
+</body>
+
+</html>

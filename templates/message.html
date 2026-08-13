@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>{{ title }}</title>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bangers&display=swap"
+        rel="stylesheet"
+    >
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+
+            margin: 0;
+
+            min-height: 100vh;
+
+            font-family: Arial, sans-serif;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #e8f7fa,
+                    #f4f8fb
+                );
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            padding: 25px;
+
+        }
+
+
+        .box {
+
+            background: white;
+
+            padding: 32px;
+
+            border-radius: 20px;
+
+            box-shadow:
+                0 12px 35px
+                rgba(0,0,0,0.10);
+
+            text-align: center;
+
+            max-width: 700px;
+
+            width: 100%;
+
+        }
+
+
+        /* =========================
+           HEADING
+        ========================= */
+
+        .anime-title {
+
+            font-family: 'Bangers', cursive;
+
+            font-size: 45px;
+
+            line-height: 1.1;
+
+            margin: 6px 0 12px;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #ff6b6b,
+                    #ffd93d,
+                    #6be3ff,
+                    #9b8cff
+                );
+
+            -webkit-background-clip: text;
+
+            background-clip: text;
+
+            color: transparent;
+
+            animation:
+                pop 1s ease forwards;
+
+        }
+
+
+        @keyframes pop {
+
+            0% {
+
+                transform:
+                    scale(0.6)
+                    rotate(-6deg);
+
+                opacity: 0;
+
+            }
+
+            60% {
+
+                transform:
+                    scale(1.05)
+                    rotate(2deg);
+
+                opacity: 1;
+
+            }
+
+            100% {
+
+                transform:
+                    scale(1)
+                    rotate(0);
+
+                opacity: 1;
+
+            }
+
+        }
+
+
+        .sparkles {
+
+            font-size: 22px;
+
+            margin-bottom: 10px;
+
+        }
+
+
+        .subtitle {
+
+            color: #444;
+
+            font-size: 16px;
+
+            line-height: 1.6;
+
+        }
+
+
+        /* =========================
+           RISK RESULT
+        ========================= */
+
+        .risk-card {
+
+            margin-top: 25px;
+
+            padding: 25px;
+
+            border-radius: 18px;
+
+        }
+
+
+        .risk-card.green {
+
+            border: 3px solid #28a745;
+
+            background: #effcf3;
+
+        }
+
+
+        .risk-card.orange {
+
+            border: 3px solid #f0ad00;
+
+            background: #fff8e1;
+
+        }
+
+
+        .risk-card.red {
+
+            border: 3px solid #dc3545;
+
+            background: #fff0f1;
+
+        }
+
+
+        .risk-card.unknown {
+
+            border: 3px solid #cccccc;
+
+            background: #f2f2f2;
+
+        }
+
+
+        .risk-symbol {
+
+            font-size: 60px;
+
+        }
+
+
+        .risk-name {
+
+            font-size: 32px;
+
+            font-weight: bold;
+
+            margin: 10px;
+
+        }
+
+
+        .risk-name.green { color: #28a745; }
+        .risk-name.orange { color: #f0ad00; }
+        .risk-name.red { color: #dc3545; }
+        .risk-name.unknown { color: #087f8c; }
+
+
+        .risk-message {
+
+            color: #444;
+
+            line-height: 1.6;
+
+        }
+
+
+        /* =========================
+           CONFIDENCE
+        ========================= */
+
+        .confidence-title {
+
+            margin-top: 22px;
+
+            font-size: 18px;
+
+            font-weight: bold;
+
+            color: #234;
+
+        }
+
+
+        .confidence-number {
+
+            font-size: 42px;
+
+            font-weight: bold;
+
+            color: #087f8c;
+
+            margin: 8px;
+
+        }
+
+
+        .progress {
+
+            width: 100%;
+
+            height: 18px;
+
+            background: #e3e3e3;
+
+            border-radius: 20px;
+
+            overflow: hidden;
+
+        }
+
+
+        .progress-bar {
+
+            height: 100%;
+
+            width: 0%;
+
+            background: #087f8c;
+
+            border-radius: 20px;
+
+        }
+
+
+        /* Utility width classes (0-100%) stepped by 1% */
+        .w-0 { width: 0%; }
+        .w-1 { width: 1%; }
+        .w-2 { width: 2%; }
+        .w-3 { width: 3%; }
+        .w-4 { width: 4%; }
+        .w-5 { width: 5%; }
+        .w-6 { width: 6%; }
+        .w-7 { width: 7%; }
+        .w-8 { width: 8%; }
+        .w-9 { width: 9%; }
+        .w-10 { width: 10%; }
+        .w-11 { width: 11%; }
+        .w-12 { width: 12%; }
+        .w-13 { width: 13%; }
+        .w-14 { width: 14%; }
+        .w-15 { width: 15%; }
+        .w-16 { width: 16%; }
+        .w-17 { width: 17%; }
+        .w-18 { width: 18%; }
+        .w-19 { width: 19%; }
+        .w-20 { width: 20%; }
+        .w-21 { width: 21%; }
+        .w-22 { width: 22%; }
+        .w-23 { width: 23%; }
+        .w-24 { width: 24%; }
+        .w-25 { width: 25%; }
+        .w-26 { width: 26%; }
+        .w-27 { width: 27%; }
+        .w-28 { width: 28%; }
+        .w-29 { width: 29%; }
+        .w-30 { width: 30%; }
+        .w-31 { width: 31%; }
+        .w-32 { width: 32%; }
+        .w-33 { width: 33%; }
+        .w-34 { width: 34%; }
+        .w-35 { width: 35%; }
+        .w-36 { width: 36%; }
+        .w-37 { width: 37%; }
+        .w-38 { width: 38%; }
+        .w-39 { width: 39%; }
+        .w-40 { width: 40%; }
+        .w-41 { width: 41%; }
+        .w-42 { width: 42%; }
+        .w-43 { width: 43%; }
+        .w-44 { width: 44%; }
+        .w-45 { width: 45%; }
+        .w-46 { width: 46%; }
+        .w-47 { width: 47%; }
+        .w-48 { width: 48%; }
+        .w-49 { width: 49%; }
+        .w-50 { width: 50%; }
+        .w-51 { width: 51%; }
+        .w-52 { width: 52%; }
+        .w-53 { width: 53%; }
+        .w-54 { width: 54%; }
+        .w-55 { width: 55%; }
+        .w-56 { width: 56%; }
+        .w-57 { width: 57%; }
+        .w-58 { width: 58%; }
+        .w-59 { width: 59%; }
+        .w-60 { width: 60%; }
+        .w-61 { width: 61%; }
+        .w-62 { width: 62%; }
+        .w-63 { width: 63%; }
+        .w-64 { width: 64%; }
+        .w-65 { width: 65%; }
+        .w-66 { width: 66%; }
+        .w-67 { width: 67%; }
+        .w-68 { width: 68%; }
+        .w-69 { width: 69%; }
+        .w-70 { width: 70%; }
+        .w-71 { width: 71%; }
+        .w-72 { width: 72%; }
+        .w-73 { width: 73%; }
+        .w-74 { width: 74%; }
+        .w-75 { width: 75%; }
+        .w-76 { width: 76%; }
+        .w-77 { width: 77%; }
+        .w-78 { width: 78%; }
+        .w-79 { width: 79%; }
+        .w-80 { width: 80%; }
+        .w-81 { width: 81%; }
+        .w-82 { width: 82%; }
+        .w-83 { width: 83%; }
+        .w-84 { width: 84%; }
+        .w-85 { width: 85%; }
+        .w-86 { width: 86%; }
+        .w-87 { width: 87%; }
+        .w-88 { width: 88%; }
+        .w-89 { width: 89%; }
+        .w-90 { width: 90%; }
+        .w-91 { width: 91%; }
+        .w-92 { width: 92%; }
+        .w-93 { width: 93%; }
+        .w-94 { width: 94%; }
+        .w-95 { width: 95%; }
+        .w-96 { width: 96%; }
+        .w-97 { width: 97%; }
+        .w-98 { width: 98%; }
+        .w-99 { width: 99%; }
+        .w-100 { width: 100%; }
+
+
+        /* =========================
+           PROBABILITY SECTION
+        ========================= */
+
+        .analysis-box {
+
+            margin-top: 25px;
+
+            padding: 20px;
+
+            background: #f8fcfd;
+
+            border-radius: 15px;
+
+            text-align: left;
+
+        }
+
+
+        .analysis-box h2 {
+
+            text-align: center;
+
+            color: #087f8c;
+
+            margin-top: 0;
+
+        }
+
+
+        .risk-row {
+
+            margin: 18px 0;
+
+        }
+
+
+        .risk-header {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            font-weight: bold;
+
+            margin-bottom: 7px;
+
+        }
+
+
+        .bar {
+
+            height: 15px;
+
+            width: 100%;
+
+            background: #ddd;
+
+            border-radius: 20px;
+
+            overflow: hidden;
+
+        }
+
+
+        .bar-fill {
+
+            height: 100%;
+
+            background: #087f8c;
+
+            border-radius: 20px;
+
+        }
+
+
+        /* =========================
+           BUTTONS
+        ========================= */
+
+        .buttons {
+
+            margin-top: 25px;
+
+            display: flex;
+
+            justify-content: center;
+
+            gap: 12px;
+
+            flex-wrap: wrap;
+
+        }
+
+
+        .btn {
+
+            display: inline-block;
+
+            color: white;
+
+            background: #087f8c;
+
+            padding: 12px 18px;
+
+            border-radius: 9px;
+
+            text-decoration: none;
+
+            font-weight: bold;
+
+        }
+
+
+        .btn:hover {
+
+            background: #06656d;
+
+        }
+
+
+        .btn-gray {
+
+            background: #555;
+
+        }
+
+
+        .btn-gray:hover {
+
+            background: #333;
+
+        }
+
+
+        /* =========================
+           DISCLAIMER
+        ========================= */
+
+        .disclaimer {
+
+            margin-top: 25px;
+
+            padding: 13px;
+
+            border-radius: 10px;
+
+            background: #f4f4f4;
+
+            color: #666;
+
+            font-size: 12px;
+
+            line-height: 1.5;
+
+        }
+
+
+        @media(max-width:600px) {
+
+            .box {
+
+                padding: 22px;
+
+            }
+
+            .anime-title {
+
+                font-size: 35px;
+
+            }
+
+            .risk-symbol {
+
+                font-size: 50px;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="box">
+
+
+    <!-- =========================
+         TOP
+    ========================= -->
+
+    <div class="sparkles">
+
+        ✨ 🩺 ✨
+
+    </div>
+
+
+    <h1 class="anime-title">
+
+        {{ message }}
+
+    </h1>
+
+
+    <p class="subtitle">
+
+        {{ title }}
+
+    </p>
+
+
+    <!-- =========================
+         RISK RESULT
+    ========================= -->
+
+    <div class="risk-card {{ risk_colour or 'unknown' }}">
+
+
+        <div class="risk-symbol">
+
+            {{ risk_symbol }}
+
+        </div>
+
+
+        <div class="risk-name {{ risk_colour or 'unknown' }}">
+
+            {{ risk }}
+
+        </div>
+
+
+        <p class="risk-message">
+
+            {{ risk_message }}
+
+        </p>
+
+
+        {% if confidence > 0 %}
+
+
+        <!-- =====================
+             CONFIDENCE
+        ====================== -->
+
+        <div class="confidence-title">
+
+            🤖 AI Prediction Confidence
+
+        </div>
+
+
+        <div class="confidence-number">
+
+            {{ confidence }}%
+
+        </div>
+
+
+        <div class="progress">
+
+            <div class="progress-bar w-{{ confidence|int }}"></div>
+
+        </div>
+
+
+        {% endif %}
+
+
+    </div>
+
+
+    <!-- =========================
+         RISK PROBABILITIES
+    ========================= -->
+
+    {% if risk_probabilities %}
+
+
+    <div class="analysis-box">
+
+
+        <h2>
+
+            📊 Risk Analysis
+
+        </h2>
+
+
+        {% for name, probability in risk_probabilities.items() %}
+
+
+        <div class="risk-row">
+
+
+            <div class="risk-header">
+
+                <span>
+
+                    {% if name|lower == "low" %}
+
+                        🟢 Low
+
+                    {% elif name|lower == "medium" %}
+
+                        🟡 Medium
+
+                    {% elif name|lower == "danger" %}
+
+                        🔴 Danger
+
+                    {% else %}
+
+                        ⚪ {{ name }}
+
+                    {% endif %}
+
+                </span>
+
+
+                <span>
+
+                    {{ probability }}%
+
+                </span>
+
+            </div>
+
+
+            <div class="bar">
+
+                <div class="bar-fill w-{{ probability|int }}"></div>
+
+            </div>
+
+
+        </div>
+
+
+        {% endfor %}
+
+
+    </div>
+
+
+    {% endif %}
+
+
+    <!-- =========================
+         BUTTONS
+    ========================= -->
+
+    <div class="buttons">
+
+
+        <a
+            class="btn"
+            href="/analytics"
+        >
+
+            📊 Dataset Analysis
+
+        </a>
+
+
+        <a
+            class="btn"
+            href="/appointment"
+        >
+
+            📅 Book Appointment
+
+        </a>
+
+
+        <a
+            class="btn btn-gray"
+            href="/patient"
+        >
+
+            ← Patient Form
+
+        </a>
+
+
+    </div>
+
+
+    <!-- =========================
+         DISCLAIMER
+    ========================= -->
+
+    <div class="disclaimer">
+
+        ⚠️ <strong>Note:</strong>
+
+        This AI result is for educational
+        and project demonstration purposes.
+        It does not replace a qualified
+        doctor's diagnosis or medical advice.
+
+    </div>
+
+
+</div>
+
+
+</body>
+
+</html>

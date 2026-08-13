@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>Patient Details - SAVE LIFE</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+
+    margin: 0;
+
+    font-family: Arial, sans-serif;
+
+    background: #f1f8fa;
+
+    color: #233;
+}
+
+
+.header {
+
+    background: #087f8c;
+
+    color: white;
+
+    padding: 20px;
+
+    text-align: center;
+}
+
+
+.header h1 {
+
+    margin: 0;
+}
+
+
+.container {
+
+    max-width: 950px;
+
+    margin: 30px auto;
+
+    padding: 20px;
+}
+
+
+.card {
+
+    background: white;
+
+    padding: 30px;
+
+    border-radius: 18px;
+
+    box-shadow:
+        0 5px 20px
+        rgba(0,0,0,0.08);
+
+    margin-bottom: 25px;
+}
+
+
+h2 {
+
+    color: #087f8c;
+
+    margin-top: 0;
+
+    border-bottom:
+        2px solid #e5eeee;
+
+    padding-bottom: 12px;
+}
+
+
+.details {
+
+    display: grid;
+
+    grid-template-columns:
+        1fr 1fr;
+
+    gap: 18px;
+}
+
+
+.detail {
+
+    background: #f7fbfc;
+
+    padding: 15px;
+
+    border-radius: 10px;
+
+    border-left:
+        4px solid #087f8c;
+}
+
+
+.label {
+
+    font-weight: bold;
+
+    color: #087f8c;
+
+    margin-bottom: 6px;
+}
+
+
+.value {
+
+    color: #333;
+
+    line-height: 1.5;
+
+    word-break: break-word;
+}
+
+
+.full {
+
+    grid-column: 1 / -1;
+}
+
+
+.risk-box {
+
+    padding: 25px;
+
+    border-radius: 15px;
+
+    text-align: center;
+
+    border: 2px solid;
+}
+
+
+.risk-symbol {
+
+    font-size: 55px;
+}
+
+
+.risk-title {
+
+    font-size: 28px;
+
+    font-weight: bold;
+
+    margin: 10px;
+}
+
+
+.risk-message {
+
+    line-height: 1.6;
+
+    color: #555;
+}
+
+
+.risk-danger {
+
+    border-color: #dc3545;
+
+    background: #fff1f2;
+}
+
+
+.risk-danger .risk-title {
+
+    color: #dc3545;
+}
+
+
+.risk-medium {
+
+    border-color: #f0ad00;
+
+    background: #fff9e6;
+}
+
+
+.risk-medium .risk-title {
+
+    color: #d18b00;
+}
+
+
+.risk-low {
+
+    border-color: #28a745;
+
+    background: #effaf1;
+}
+
+
+.risk-low .risk-title {
+
+    color: #218838;
+}
+
+
+.risk-unknown {
+
+    border-color: #087f8c;
+
+    background: #f1fafb;
+}
+
+
+.risk-unknown .risk-title {
+
+    color: #087f8c;
+}
+
+
+.warning {
+
+    margin-top: 18px;
+
+    padding: 14px;
+
+    background: #fff8e1;
+
+    border-left:
+        4px solid #f0ad00;
+
+    border-radius: 8px;
+
+    color: #665200;
+
+    line-height: 1.5;
+}
+
+
+.back {
+
+    display: inline-block;
+
+    margin-top: 25px;
+
+    background: #087f8c;
+
+    color: white;
+
+    padding: 12px 22px;
+
+    border-radius: 9px;
+
+    text-decoration: none;
+
+    font-weight: bold;
+}
+
+
+@media(max-width:700px) {
+
+    .details {
+
+        grid-template-columns: 1fr;
+    }
+
+    .full {
+
+        grid-column: auto;
+    }
+
+    .container {
+
+        padding: 12px;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="header">
+
+    <h1>
+        🩺 SAVE LIFE
+    </h1>
+
+    <p>
+        👨‍⚕️ Doctor - Patient Information
+    </p>
+
+</div>
+
+
+<div class="container">
+
+
+{% if patient %}
+
+
+<!-- ========================================================
+     PATIENT INFORMATION
+========================================================= -->
+
+<div class="card">
+
+<h2>
+    👤 Patient Details
+</h2>
+
+
+<div class="details">
+
+
+<div class="detail">
+
+<div class="label">
+    Patient Name
+</div>
+
+<div class="value">
+    {{ patient[1] }}
+</div>
+
+</div>
+
+
+<div class="detail">
+
+<div class="label">
+    Phone
+</div>
+
+<div class="value">
+    {{ patient[2] }}
+</div>
+
+</div>
+
+
+<div class="detail">
+
+<div class="label">
+    Age
+</div>
+
+<div class="value">
+    {{ patient[3] }}
+</div>
+
+</div>
+
+
+<div class="detail">
+
+<div class="label">
+    Gender
+</div>
+
+<div class="value">
+    {{ patient[4] }}
+</div>
+
+</div>
+
+
+<div class="detail">
+
+<div class="label">
+    Marital Status
+</div>
+
+<div class="value">
+    {{ patient[5] }}
+</div>
+
+</div>
+
+
+<div class="detail">
+
+<div class="label">
+    Number of Children
+</div>
+
+<div class="value">
+    {{ patient[6] }}
+</div>
+
+</div>
+
+
+<div class="detail">
+
+<div class="label">
+    Guardian Name
+</div>
+
+<div class="value">
+    {{ patient[7] }}
+</div>
+
+</div>
+
+
+<div class="detail">
+
+<div class="label">
+    Problem Duration
+</div>
+
+<div class="value">
+    {{ patient[9] }} days
+</div>
+
+</div>
+
+
+<div class="detail full">
+
+<div class="label">
+    🩺 Health Problem
+</div>
+
+<div class="value">
+    {{ patient[8] }}
+</div>
+
+</div>
+
+
+<div class="detail full">
+
+<div class="label">
+    📋 Previous Medical Reports
+</div>
+
+<div class="value">
+
+{% if patient[10] %}
+
+    {{ patient[10] }}
+
+{% else %}
+
+    No previous reports provided.
+
+{% endif %}
+
+</div>
+
+</div>
+
+
+<div class="detail full">
+
+<div class="label">
+    💊 Previous Medicines
+</div>
+
+<div class="value">
+
+{% if patient[11] %}
+
+    {{ patient[11] }}
+
+{% else %}
+
+    No previous medicines provided.
+
+{% endif %}
+
+</div>
+
+</div>
+
+
+</div>
+
+</div>
+
+
+<!-- ========================================================
+     AI RISK
+========================================================= -->
+
+<div class="card">
+
+<h2>
+    🤖 AI Health Risk Assessment
+</h2>
+
+
+{% if patient[12] %}
+
+
+{% set risk = patient[12]|lower %}
+
+
+{% if risk == "danger" or risk == "high" %}
+
+<div class="risk-box risk-danger">
+
+    <div class="risk-symbol">
+        🔴
+    </div>
+
+    <div class="risk-title">
+        High Risk
+    </div>
+
+    <p class="risk-message">
+
+        The AI model has classified this
+        patient as high risk. Professional
+        medical evaluation is recommended promptly.
+
+    </p>
+
+</div>
+
+
+{% elif risk == "medium" or risk == "moderate" %}
+
+<div class="risk-box risk-medium">
+
+    <div class="risk-symbol">
+        🟡
+    </div>
+
+    <div class="risk-title">
+        Medium Risk
+    </div>
+
+    <p class="risk-message">
+
+        The AI model has classified this
+        patient as medium risk. Consider
+        professional medical consultation.
+
+    </p>
+
+</div>
+
+
+{% elif risk == "low" or risk == "safe" %}
+
+<div class="risk-box risk-low">
+
+    <div class="risk-symbol">
+        🟢
+    </div>
+
+    <div class="risk-title">
+        Low Risk
+    </div>
+
+    <p class="risk-message">
+
+        The AI model has classified this
+        patient as low risk. Continue
+        monitoring the patient's health.
+
+    </p>
+
+</div>
+
+
+{% else %}
+
+<div class="risk-box risk-unknown">
+
+    <div class="risk-symbol">
+        ⚪
+    </div>
+
+    <div class="risk-title">
+        {{ patient[12] }}
+    </div>
+
+    <p class="risk-message">
+
+        The AI model returned an
+        unrecognized risk category.
+
+    </p>
+
+</div>
+
+{% endif %}
+
+
+{% else %}
+
+
+<div class="risk-box risk-unknown">
+
+    <div class="risk-symbol">
+        🩺
+    </div>
+
+    <div class="risk-title">
+        Risk Assessment Not Available
+    </div>
+
+    <p class="risk-message">
+
+        AI risk information has not
+        been saved for this patient.
+
+    </p>
+
+</div>
+
+
+{% endif %}
+
+
+<div class="warning">
+
+⚠️ <b>Important:</b>
+
+This AI assessment is a student project
+prototype and should not replace professional
+medical diagnosis or treatment.
+
+</div>
+
+
+<a
+    href="/doctor-dashboard"
+    class="back"
+>
+
+    ← Back to Doctor Dashboard
+
+</a>
+
+
+</div>
+
+
+{% else %}
+
+
+<div class="card"
+     style="text-align:center;">
+
+    <h2>
+        ❌ Patient Not Found
+    </h2>
+
+    <p>
+        {{ error }}
+    </p>
+
+    <a
+        href="/doctor-dashboard"
+        class="back"
+    >
+
+        ← Back to Dashboard
+
+    </a>
+
+</div>
+
+
+{% endif %}
+
+
+</div>
+
+</body>
+
+</html>

@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>Doctor Dashboard - SAVE LIFE</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+
+    margin: 0;
+
+    font-family: Arial, sans-serif;
+
+    background: #f1f8fa;
+
+    color: #233;
+}
+
+
+.header {
+
+    background: #087f8c;
+
+    color: white;
+
+    padding: 20px 30px;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+}
+
+
+.header h1 {
+
+    margin: 0;
+}
+
+
+.container {
+
+    max-width: 1250px;
+
+    margin: 30px auto;
+
+    padding: 0 20px;
+}
+
+
+.welcome,
+.appointments {
+
+    background: white;
+
+    padding: 25px;
+
+    border-radius: 16px;
+
+    box-shadow:
+        0 5px 20px
+        rgba(0,0,0,0.08);
+
+    margin-bottom: 25px;
+}
+
+
+.welcome h2,
+.appointments h2 {
+
+    color: #087f8c;
+
+    margin-top: 0;
+}
+
+
+.stats {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3,1fr);
+
+    gap: 18px;
+
+    margin-bottom: 25px;
+}
+
+
+.stat {
+
+    background: white;
+
+    padding: 22px;
+
+    border-radius: 15px;
+
+    text-align: center;
+
+    box-shadow:
+        0 5px 20px
+        rgba(0,0,0,0.07);
+}
+
+
+.stat-number {
+
+    font-size: 30px;
+
+    font-weight: bold;
+
+    color: #087f8c;
+}
+
+
+.stat-title {
+
+    color: #666;
+
+    margin-top: 6px;
+}
+
+
+.table-container {
+
+    overflow-x: auto;
+}
+
+
+table {
+
+    width: 100%;
+
+    border-collapse: collapse;
+
+    margin-top: 15px;
+}
+
+
+th {
+
+    background: #087f8c;
+
+    color: white;
+
+    padding: 13px;
+
+    text-align: left;
+
+    white-space: nowrap;
+}
+
+
+td {
+
+    padding: 13px;
+
+    border-bottom: 1px solid #ddd;
+
+    white-space: nowrap;
+}
+
+
+tr:hover {
+
+    background: #f4fbfc;
+}
+
+
+.status {
+
+    background: #e3f7e8;
+
+    color: #197333;
+
+    padding: 6px 10px;
+
+    border-radius: 20px;
+
+    font-size: 12px;
+
+    font-weight: bold;
+}
+
+
+.view-btn {
+
+    display: inline-block;
+
+    background: #087f8c;
+
+    color: white;
+
+    padding: 8px 12px;
+
+    border-radius: 8px;
+
+    text-decoration: none;
+
+    font-size: 13px;
+
+    font-weight: bold;
+}
+
+
+.view-btn:hover {
+
+    background: #06656d;
+}
+
+
+.empty {
+
+    text-align: center;
+
+    padding: 30px;
+
+    color: #777;
+}
+
+
+.back {
+
+    display: inline-block;
+
+    margin-top: 20px;
+
+    background: #087f8c;
+
+    color: white;
+
+    padding: 11px 20px;
+
+    border-radius: 9px;
+
+    text-decoration: none;
+
+    font-weight: bold;
+}
+
+
+@media(max-width:750px) {
+
+    .stats {
+
+        grid-template-columns: 1fr;
+    }
+
+    .header {
+
+        flex-direction: column;
+
+        gap: 8px;
+
+        text-align: center;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="header">
+
+    <h1>
+        🩺 SAVE LIFE
+    </h1>
+
+    <span>
+        👨‍⚕️ Doctor Dashboard
+    </span>
+
+</div>
+
+
+<div class="container">
+
+
+<div class="welcome">
+
+    <h2>
+        Welcome, Doctor 👨‍⚕️
+    </h2>
+
+    <p>
+        Manage patient appointments and
+        review patient information from
+        one place.
+    </p>
+
+</div>
+
+
+<div class="stats">
+
+
+<div class="stat">
+
+    <div class="stat-number">
+        {{ appointments|length }}
+    </div>
+
+    <div class="stat-title">
+        Total Appointments
+    </div>
+
+</div>
+
+
+<div class="stat">
+
+    <div class="stat-number">
+        {{ booked_count }}
+    </div>
+
+    <div class="stat-title">
+        Active Bookings
+    </div>
+
+</div>
+
+
+<div class="stat">
+
+    <div class="stat-number">
+        🩺
+    </div>
+
+    <div class="stat-title">
+        SAVE LIFE Care
+    </div>
+
+</div>
+
+
+</div>
+
+
+<div class="appointments">
+
+<h2>
+    📅 Patient Appointments
+</h2>
+
+
+{% if appointments %}
+
+<div class="table-container">
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>Patient</th>
+<th>Phone</th>
+<th>Problem</th>
+<th>Doctor</th>
+<th>Date</th>
+<th>Time</th>
+<th>Status</th>
+<th>Patient Details</th>
+
+</tr>
+
+</thead>
+
+
+<tbody>
+
+{% for appointment in appointments %}
+
+<tr>
+
+<td>
+    {{ appointment[1] }}
+</td>
+
+<td>
+    {{ appointment[2] }}
+</td>
+
+<td>
+    {{ appointment[3] }}
+</td>
+
+<td>
+    {{ appointment[4] }}
+</td>
+
+<td>
+    {{ appointment[5] }}
+</td>
+
+<td>
+    {{ appointment[6] }}
+</td>
+
+<td>
+
+<span class="status">
+    {{ appointment[7] }}
+</span>
+
+</td>
+
+<td>
+
+<a
+    href="{{ url_for(
+        'patient_details',
+        patient_name=appointment[1],
+        phone=appointment[2]
+    ) }}"
+    class="view-btn"
+>
+
+    👤 View Patient
+
+</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+
+{% else %}
+
+<div class="empty">
+
+    📭 No appointments have been booked yet.
+
+</div>
+
+{% endif %}
+
+
+<a href="/" class="back">
+    ← Back to Home
+</a>
+
+
+</div>
+
+</div>
+
+</body>
+
+</html>
