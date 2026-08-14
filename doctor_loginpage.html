@@ -43,7 +43,7 @@
 
         .login-box {
 
-            width: min(420px,100%);
+            width: min(420px, 100%);
 
             background: white;
 
@@ -145,7 +145,9 @@
         }
 
 
-        .error {
+        .message {
+
+            display: none;
 
             background: #fff0f1;
 
@@ -177,6 +179,12 @@
             text-decoration: none;
 
             font-weight: bold;
+        }
+
+
+        .back a:hover {
+
+            text-decoration: underline;
         }
 
 
@@ -215,20 +223,20 @@
     </div>
 
 
-    {% if error %}
+    <!-- Error/message area -->
 
-    <div class="error">
-
-        ❌ {{ error }}
-
+    <div
+        id="message"
+        class="message"
+    >
+        ❌ Please enter your Doctor ID and Password.
     </div>
 
-    {% endif %}
 
+    <!-- Doctor Login Form -->
 
     <form
-        action="/doctor-login"
-        method="POST"
+        id="doctorLoginForm"
     >
 
 
@@ -276,9 +284,11 @@
     </form>
 
 
+    <!-- Back to Home -->
+
     <div class="back">
 
-        <a href="/">
+        <a href="index.html">
             ← Back to Home
         </a>
 
@@ -293,6 +303,61 @@
 
 
 </div>
+
+
+<script>
+
+document
+    .getElementById("doctorLoginForm")
+    .addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        const doctorId =
+            document.getElementById("doctor_id").value.trim();
+
+        const password =
+            document.getElementById("password").value.trim();
+
+        const message =
+            document.getElementById("message");
+
+
+        if (doctorId === "" || password === "") {
+
+            message.style.display = "block";
+
+            message.textContent =
+                "❌ Please enter your Doctor ID and Password.";
+
+            return;
+        }
+
+
+        /*
+         * GitHub Pages cannot run Flask/Python.
+         *
+         * Your real doctor authentication must be
+         * connected to your Flask backend.
+         *
+         * For now, this page only validates that
+         * both fields contain something.
+         */
+
+        message.style.display = "block";
+
+        message.style.color = "#087f8c";
+
+        message.style.background = "#e8f7fa";
+
+        message.style.borderColor = "#087f8c";
+
+        message.textContent =
+            "ℹ️ Login requires the Flask backend to be running.";
+
+    });
+
+</script>
 
 
 </body>
