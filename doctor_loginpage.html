@@ -60,34 +60,29 @@
 
 
         .logo {
-
             font-size: 55px;
         }
 
 
         h1 {
-
             color: #087f8c;
             margin: 5px 0;
         }
 
 
         .subtitle {
-
             color: #666;
             margin-bottom: 25px;
         }
 
 
         .field {
-
             text-align: left;
             margin-bottom: 18px;
         }
 
 
         label {
-
             display: block;
             font-weight: bold;
             margin-bottom: 7px;
@@ -140,7 +135,6 @@
 
 
         button:hover {
-
             background: #06656d;
         }
 
@@ -148,13 +142,6 @@
         .message {
 
             display: none;
-
-            background: #fff0f1;
-
-            color: #dc3545;
-
-            border:
-                1px solid #dc3545;
 
             padding: 12px;
 
@@ -166,8 +153,29 @@
         }
 
 
-        .back {
+        .error-message {
 
+            background: #fff0f1;
+
+            color: #dc3545;
+
+            border:
+                1px solid #dc3545;
+        }
+
+
+        .success-message {
+
+            background: #e8f7fa;
+
+            color: #087f8c;
+
+            border:
+                1px solid #087f8c;
+        }
+
+
+        .back {
             margin-top: 20px;
         }
 
@@ -183,7 +191,6 @@
 
 
         .back a:hover {
-
             text-decoration: underline;
         }
 
@@ -223,21 +230,27 @@
     </div>
 
 
-    <!-- Error/message area -->
+    <!-- Error message -->
 
     <div
-        id="message"
-        class="message"
+        id="errorMessage"
+        class="message error-message"
     >
         ❌ Please enter your Doctor ID and Password.
     </div>
 
 
-    <!-- Doctor Login Form -->
+    <!-- Information message -->
 
-    <form
-        id="doctorLoginForm"
+    <div
+        id="infoMessage"
+        class="message success-message"
     >
+        ℹ️ Doctor authentication requires the Flask backend.
+    </div>
+
+
+    <form id="doctorLoginForm">
 
 
         <div class="field">
@@ -275,16 +288,12 @@
 
 
         <button type="submit">
-
             🔐 Login
-
         </button>
 
 
     </form>
 
-
-    <!-- Back to Home -->
 
     <div class="back">
 
@@ -296,9 +305,7 @@
 
 
     <div class="note">
-
         Doctor access only
-
     </div>
 
 
@@ -319,15 +326,22 @@ document
         const password =
             document.getElementById("password").value.trim();
 
-        const message =
-            document.getElementById("message");
+        const errorMessage =
+            document.getElementById("errorMessage");
+
+        const infoMessage =
+            document.getElementById("infoMessage");
+
+
+        errorMessage.style.display = "none";
+        infoMessage.style.display = "none";
 
 
         if (doctorId === "" || password === "") {
 
-            message.style.display = "block";
+            errorMessage.style.display = "block";
 
-            message.textContent =
+            errorMessage.textContent =
                 "❌ Please enter your Doctor ID and Password.";
 
             return;
@@ -337,23 +351,15 @@ document
         /*
          * GitHub Pages cannot run Flask/Python.
          *
-         * Your real doctor authentication must be
-         * connected to your Flask backend.
-         *
-         * For now, this page only validates that
-         * both fields contain something.
+         * Therefore this static page cannot verify
+         * the Doctor ID and password using your
+         * Python backend.
          */
 
-        message.style.display = "block";
+        infoMessage.style.display = "block";
 
-        message.style.color = "#087f8c";
-
-        message.style.background = "#e8f7fa";
-
-        message.style.borderColor = "#087f8c";
-
-        message.textContent =
-            "ℹ️ Login requires the Flask backend to be running.";
+        infoMessage.textContent =
+            "ℹ️ Login requires your Flask backend to be running.";
 
     });
 
