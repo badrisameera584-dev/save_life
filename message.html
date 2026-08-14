@@ -5,12 +5,9 @@
 
     <meta charset="UTF-8">
 
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>{{ title or "SAVE LIFE - Result" }}</title>
+    <title>SAVE LIFE - Appointment Result</title>
 
     <link
         href="https://fonts.googleapis.com/css2?family=Bangers&display=swap"
@@ -45,52 +42,65 @@
             justify-content: center;
 
             padding: 25px;
-
         }
 
+
+        /* =========================
+           MAIN BOX
+        ========================= */
 
         .box {
 
             background: white;
 
-            padding: 32px;
+            padding: 35px;
 
-            border-radius: 20px;
+            border-radius: 22px;
 
             box-shadow:
                 0 12px 35px
-                rgba(0,0,0,0.10);
+                rgba(0, 0, 0, 0.12);
 
             text-align: center;
 
-            max-width: 700px;
+            max-width: 750px;
 
             width: 100%;
-
         }
 
 
         /* =========================
-           HEADING
+           TOP ICON
+        ========================= */
+
+        .sparkles {
+
+            font-size: 28px;
+
+            margin-bottom: 8px;
+        }
+
+
+        /* =========================
+           MAIN HEADING
         ========================= */
 
         .anime-title {
 
             font-family: 'Bangers', cursive;
 
-            font-size: 45px;
+            font-size: 48px;
 
             line-height: 1.1;
 
-            margin: 6px 0 12px;
+            margin: 8px 0 15px;
 
             background:
                 linear-gradient(
                     90deg,
-                    #ff6b6b,
-                    #ffd93d,
-                    #6be3ff,
-                    #9b8cff
+                    #087f8c,
+                    #28a745,
+                    #087f8c
                 );
 
             -webkit-background-clip: text;
@@ -99,9 +109,7 @@
 
             color: transparent;
 
-            animation:
-                pop 1s ease forwards;
-
+            animation: pop 0.8s ease forwards;
         }
 
 
@@ -110,138 +118,199 @@
             0% {
 
                 transform:
-                    scale(0.6)
-                    rotate(-6deg);
+                    scale(0.7);
 
                 opacity: 0;
-
             }
 
-            60% {
+            70% {
 
                 transform:
-                    scale(1.05)
-                    rotate(2deg);
+                    scale(1.05);
 
                 opacity: 1;
-
             }
 
             100% {
 
                 transform:
-                    scale(1)
-                    rotate(0);
+                    scale(1);
 
                 opacity: 1;
-
             }
-
-        }
-
-
-        .sparkles {
-
-            font-size: 22px;
-
-            margin-bottom: 10px;
-
-        }
-
-
-        .subtitle {
-
-            color: #444;
-
-            font-size: 16px;
-
-            line-height: 1.6;
-
         }
 
 
         /* =========================
-           RISK RESULT
+           APPOINTMENT MESSAGE
         ========================= */
 
-        .risk-card {
+        .appointment-card {
 
-            margin-top: 25px;
+            margin-top: 20px;
 
             padding: 25px;
 
             border-radius: 18px;
 
+            background: #effcf3;
+
+            border: 3px solid #28a745;
         }
 
 
-        .risk-card.green {
+        .success-icon {
 
-            border: 3px solid #28a745;
+            font-size: 60px;
+
+            margin-bottom: 8px;
+        }
+
+
+        .appointment-title {
+
+            font-size: 28px;
+
+            font-weight: bold;
+
+            color: #218838;
+
+            margin-bottom: 12px;
+        }
+
+
+        .patient-name {
+
+            font-size: 25px;
+
+            font-weight: bold;
+
+            color: #087f8c;
+
+            margin: 10px 0;
+        }
+
+
+        .appointment-text {
+
+            font-size: 17px;
+
+            color: #444;
+
+            line-height: 1.6;
+        }
+
+
+        /* =========================
+           RISK SECTION
+        ========================= */
+
+        .risk-section {
+
+            margin-top: 25px;
+        }
+
+
+        .risk-heading {
+
+            font-size: 22px;
+
+            font-weight: bold;
+
+            color: #234;
+
+            margin-bottom: 15px;
+        }
+
+
+        .risk-card {
+
+            padding: 25px;
+
+            border-radius: 18px;
+
+            transition: 0.3s;
+        }
+
+
+        /* SAFE */
+
+        .risk-card.safe {
 
             background: #effcf3;
 
+            border: 3px solid #28a745;
         }
 
 
-        .risk-card.orange {
+        /* MEDIUM */
 
-            border: 3px solid #f0ad00;
+        .risk-card.medium {
 
             background: #fff8e1;
 
+            border: 3px solid #f0ad00;
         }
 
 
-        .risk-card.red {
+        /* DANGER */
 
-            border: 3px solid #dc3545;
+        .risk-card.danger {
 
             background: #fff0f1;
 
+            border: 3px solid #dc3545;
         }
 
 
-        .risk-card.unknown {
+        /* UNKNOWN */
 
-            border: 3px solid #cccccc;
+        .risk-card.unknown {
 
             background: #f2f2f2;
 
+            border: 3px solid #cccccc;
         }
 
 
         .risk-symbol {
 
-            font-size: 60px;
+            font-size: 65px;
 
+            margin-bottom: 8px;
         }
 
 
         .risk-name {
 
-            font-size: 32px;
+            font-size: 34px;
 
             font-weight: bold;
 
-            margin: 10px;
-
+            margin: 8px;
         }
 
 
-        .risk-name.green {
+        .risk-name.safe {
+
             color: #28a745;
         }
 
-        .risk-name.orange {
+
+        .risk-name.medium {
+
             color: #f0ad00;
         }
 
-        .risk-name.red {
+
+        .risk-name.danger {
+
             color: #dc3545;
         }
 
+
         .risk-name.unknown {
+
             color: #087f8c;
         }
 
@@ -250,8 +319,11 @@
 
             color: #444;
 
+            font-size: 16px;
+
             line-height: 1.6;
 
+            margin-bottom: 0;
         }
 
 
@@ -259,29 +331,33 @@
            CONFIDENCE
         ========================= */
 
-        .confidence-title {
+        .confidence {
 
             margin-top: 22px;
+        }
 
-            font-size: 18px;
+
+        .confidence-title {
+
+            font-size: 17px;
 
             font-weight: bold;
 
             color: #234;
 
+            margin-bottom: 5px;
         }
 
 
         .confidence-number {
 
-            font-size: 42px;
+            font-size: 36px;
 
             font-weight: bold;
 
             color: #087f8c;
 
             margin: 8px;
-
         }
 
 
@@ -289,14 +365,13 @@
 
             width: 100%;
 
-            height: 18px;
+            height: 17px;
 
-            background: #e3e3e3;
+            background: #ddd;
 
             border-radius: 20px;
 
             overflow: hidden;
-
         }
 
 
@@ -309,12 +384,11 @@
             border-radius: 20px;
 
             transition: width 1s ease;
-
         }
 
 
         /* =========================
-           PROBABILITY SECTION
+           PROBABILITY
         ========================= */
 
         .analysis-box {
@@ -328,7 +402,6 @@
             border-radius: 15px;
 
             text-align: left;
-
         }
 
 
@@ -339,14 +412,12 @@
             color: #087f8c;
 
             margin-top: 0;
-
         }
 
 
         .risk-row {
 
             margin: 18px 0;
-
         }
 
 
@@ -359,7 +430,6 @@
             font-weight: bold;
 
             margin-bottom: 7px;
-
         }
 
 
@@ -374,7 +444,6 @@
             border-radius: 20px;
 
             overflow: hidden;
-
         }
 
 
@@ -385,9 +454,6 @@
             background: #087f8c;
 
             border-radius: 20px;
-
-            transition: width 1s ease;
-
         }
 
 
@@ -397,7 +463,7 @@
 
         .buttons {
 
-            margin-top: 25px;
+            margin-top: 28px;
 
             display: flex;
 
@@ -406,7 +472,6 @@
             gap: 12px;
 
             flex-wrap: wrap;
-
         }
 
 
@@ -418,7 +483,7 @@
 
             background: #087f8c;
 
-            padding: 12px 18px;
+            padding: 13px 20px;
 
             border-radius: 9px;
 
@@ -427,7 +492,6 @@
             font-weight: bold;
 
             transition: 0.3s;
-
         }
 
 
@@ -436,21 +500,18 @@
             background: #06656d;
 
             transform: translateY(-2px);
-
         }
 
 
         .btn-gray {
 
             background: #555;
-
         }
 
 
         .btn-gray:hover {
 
             background: #333;
-
         }
 
 
@@ -473,7 +534,6 @@
             font-size: 12px;
 
             line-height: 1.5;
-
         }
 
 
@@ -481,50 +541,31 @@
            MOBILE
         ========================= */
 
-        @media(max-width:600px) {
-
-            body {
-
-                padding: 15px;
-
-            }
+        @media(max-width: 600px) {
 
             .box {
 
                 padding: 22px;
-
             }
 
             .anime-title {
 
-                font-size: 35px;
-
+                font-size: 38px;
             }
 
-            .risk-symbol {
+            .appointment-title {
 
-                font-size: 50px;
-
+                font-size: 23px;
             }
 
             .risk-name {
 
-                font-size: 27px;
-
+                font-size: 28px;
             }
 
-            .buttons {
+            .risk-symbol {
 
-                flex-direction: column;
-
-            }
-
-            .btn {
-
-                width: 100%;
-
-                text-align: center;
-
+                font-size: 52px;
             }
 
         }
@@ -545,81 +586,197 @@
     ========================= -->
 
     <div class="sparkles">
+
         ✨ 🩺 ✨
+
     </div>
 
 
     <h1 class="anime-title">
-        {{ message or "Health Analysis Complete" }}
+
+        🎉 Appointment Successfully Booked!
+
     </h1>
 
 
-    <p class="subtitle">
-        {{ title or "SAVE LIFE AI Healthcare Support" }}
-    </p>
+    <!-- =========================
+         APPOINTMENT CONFIRMATION
+    ========================= -->
+
+    <div class="appointment-card">
+
+        <div class="success-icon">
+
+            ✅
+
+        </div>
+
+
+        <div class="appointment-title">
+
+            Appointment Confirmed
+
+        </div>
+
+
+        <div class="patient-name">
+
+            Hello, {{ name }}! 👋
+
+        </div>
+
+
+        <p class="appointment-text">
+
+            Your appointment has been
+
+            <strong>successfully booked.</strong>
+
+            <br>
+
+            Thank you for choosing
+
+            <strong>SAVE LIFE</strong> ❤️
+
+        </p>
+
+    </div>
 
 
     <!-- =========================
          RISK RESULT
     ========================= -->
 
-    <div class="risk-card {{ risk_colour or 'unknown' }}">
+    <div class="risk-section">
 
+        <div class="risk-heading">
 
-        <div class="risk-symbol">
-
-            {{ risk_symbol or "🩺" }}
-
-        </div>
-
-
-        <div class="risk-name {{ risk_colour or 'unknown' }}">
-
-            {{ risk or "Result Unavailable" }}
+            🩺 Your Health Risk Result
 
         </div>
 
 
-        <p class="risk-message">
-
-            {{ risk_message or "Please review the information and consult a qualified healthcare professional when appropriate." }}
-
-        </p>
-
-
-        {% if confidence is defined and confidence > 0 %}
-
-
-        <!-- =====================
-             CONFIDENCE
-        ====================== -->
-
-        <div class="confidence-title">
-
-            🤖 AI Prediction Confidence
-
-        </div>
+        <div
+            class="risk-card
+            {% if risk_colour == 'green' %}
+                safe
+            {% elif risk_colour == 'orange' %}
+                medium
+            {% elif risk_colour == 'red' %}
+                danger
+            {% else %}
+                unknown
+            {% endif %}"
+        >
 
 
-        <div class="confidence-number">
+            <!-- RISK SYMBOL -->
 
-            {{ confidence }}%
+            <div class="risk-symbol">
 
-        </div>
+                {% if risk_colour == 'green' %}
+
+                    🟢
+
+                {% elif risk_colour == 'orange' %}
+
+                    🟡
+
+                {% elif risk_colour == 'red' %}
+
+                    🔴
+
+                {% else %}
+
+                    ⚪
+
+                {% endif %}
+
+            </div>
 
 
-        <div class="progress">
+            <!-- RISK NAME -->
 
             <div
-                class="progress-bar"
-                style="width: {{ confidence|float }}%;"
-            ></div>
+                class="risk-name
+                {% if risk_colour == 'green' %}
+                    safe
+                {% elif risk_colour == 'orange' %}
+                    medium
+                {% elif risk_colour == 'red' %}
+                    danger
+                {% else %}
+                    unknown
+                {% endif %}"
+            >
+
+                {% if risk_colour == 'green' %}
+
+                    SAFE
+
+                {% elif risk_colour == 'orange' %}
+
+                    MEDIUM
+
+                {% elif risk_colour == 'red' %}
+
+                    DANGER
+
+                {% else %}
+
+                    UNKNOWN
+
+                {% endif %}
+
+            </div>
+
+
+            <!-- RISK MESSAGE -->
+
+            <p class="risk-message">
+
+                {{ risk_message }}
+
+            </p>
+
+
+            <!-- =====================
+                 CONFIDENCE
+            ====================== -->
+
+            {% if confidence is defined and confidence > 0 %}
+
+            <div class="confidence">
+
+                <div class="confidence-title">
+
+                    🤖 AI Prediction Confidence
+
+                </div>
+
+
+                <div class="confidence-number">
+
+                    {{ confidence }}%
+
+                </div>
+
+
+                <div class="progress">
+
+                    <div
+                        class="progress-bar"
+                        style="width: {{ confidence|int }}%;"
+                    ></div>
+
+                </div>
+
+            </div>
+
+            {% endif %}
+
 
         </div>
-
-
-        {% endif %}
-
 
     </div>
 
@@ -630,17 +787,16 @@
 
     {% if risk_probabilities %}
 
-
     <div class="analysis-box">
 
-
         <h2>
+
             📊 Risk Analysis
+
         </h2>
 
 
         {% for name, probability in risk_probabilities.items() %}
-
 
         <div class="risk-row">
 
@@ -651,15 +807,19 @@
 
                     {% if name|lower == "low" %}
 
-                        🟢 Low
+                        🟢 SAFE
 
                     {% elif name|lower == "medium" %}
 
-                        🟡 Medium
+                        🟡 MEDIUM
 
                     {% elif name|lower == "danger" %}
 
-                        🔴 Danger
+                        🔴 DANGER
+
+                    {% elif name|lower == "high" %}
+
+                        🔴 DANGER
 
                     {% else %}
 
@@ -683,7 +843,7 @@
 
                 <div
                     class="bar-fill"
-                    style="width: {{ probability|float }}%;"
+                    style="width: {{ probability|int }}%;"
                 ></div>
 
             </div>
@@ -691,12 +851,9 @@
 
         </div>
 
-
         {% endfor %}
 
-
     </div>
-
 
     {% endif %}
 
@@ -710,7 +867,7 @@
 
         <a
             class="btn"
-            href="{{ url_for('analytics') }}"
+            href="/analytics"
         >
 
             📊 Dataset Analysis
@@ -720,30 +877,20 @@
 
         <a
             class="btn"
-            href="{{ url_for('appointment') }}"
+            href="/appointment"
         >
 
-            📅 Book Appointment
+            📅 Book Another Appointment
 
         </a>
 
 
         <a
             class="btn btn-gray"
-            href="{{ url_for('patient') }}"
+            href="/patient"
         >
 
             ← Patient Form
-
-        </a>
-
-
-        <a
-            class="btn btn-gray"
-            href="{{ url_for('index') }}"
-        >
-
-            🏠 Home
 
         </a>
 
@@ -759,10 +906,10 @@
 
         ⚠️ <strong>Note:</strong>
 
-        This AI result is for educational
-        and project demonstration purposes.
-        It does not replace a qualified
-        doctor's diagnosis or medical advice.
+        The AI risk result is for educational
+        and project demonstration purposes only.
+        It does not replace a qualified doctor's
+        diagnosis or medical advice.
 
     </div>
 
