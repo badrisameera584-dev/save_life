@@ -79,7 +79,7 @@ ENCODER_PATH = os.path.join(
 
 
 # ============================================================
-# LOAD MODEL
+# LOAD AI MODEL
 # ============================================================
 
 try:
@@ -110,7 +110,9 @@ except Exception as e:
 # ============================================================
 
 create_database()
+
 create_emergency_vehicle_table()
+
 create_default_doctor()
 
 
@@ -121,17 +123,24 @@ create_default_doctor()
 @app.route("/")
 def home():
 
-    return render_template("index.html")
+    return render_template(
+        "index.html"
+    )
 
 
 # ============================================================
-# PATIENT PAGE
+# PATIENT PAGE - GET
 # ============================================================
 
-@app.route("/patient", methods=["GET"])
+@app.route(
+    "/patient",
+    methods=["GET"]
+)
 def patient():
 
-    return render_template("patient.html")
+    return render_template(
+        "patient.html"
+    )
 
 
 # ============================================================
@@ -146,6 +155,10 @@ def calculate_ai_risk(
     previous_medicine
 ):
 
+    # --------------------------------------------------------
+    # MODEL NOT AVAILABLE
+    # --------------------------------------------------------
+
     if model is None or label_encoder is None:
 
         return (
@@ -158,6 +171,10 @@ def calculate_ai_risk(
         )
 
 
+    # --------------------------------------------------------
+    # FEATURES
+    # --------------------------------------------------------
+
     features = [[
         age,
         temperature,
@@ -167,6 +184,10 @@ def calculate_ai_risk(
     ]]
 
 
+    # --------------------------------------------------------
+    # PREDICTION
+    # --------------------------------------------------------
+
     try:
 
         prediction = model.predict(
@@ -175,7 +196,10 @@ def calculate_ai_risk(
 
     except Exception as e:
 
-        print("❌ Prediction error:", e)
+        print(
+            "❌ Prediction error:",
+            e
+        )
 
         return (
             "Unknown",
@@ -187,28 +211,35 @@ def calculate_ai_risk(
         )
 
 
-    # ========================================================
-    # RISK LABEL
-    # ========================================================
+    # --------------------------------------------------------
+    # ORIGINAL RISK LABEL
+    # --------------------------------------------------------
 
     try:
 
-        risk = label_encoder.inverse_transform(
+        original_risk = label_encoder.inverse_transform(
             prediction
         )[0]
 
-        risk = str(risk)
+        original_risk = str(
+            original_risk
+        )
 
     except Exception as e:
 
-        print("❌ Label encoder error:", e)
+        print(
+            "❌ Label encoder error:",
+            e
+        )
 
-        risk = str(prediction[0])
+        original_risk = str(
+            prediction[0]
+        )
 
 
-    # ========================================================
+    # --------------------------------------------------------
     # PROBABILITIES
-    # ========================================================
+    # --------------------------------------------------------
 
     risk_probabilities = {}
 
@@ -237,7 +268,9 @@ def calculate_ai_risk(
                 class_name = class_number
 
 
-            risk_probabilities[str(class_name)] = round(
+            risk_probabilities[
+                str(class_name)
+            ] = round(
                 float(probability) * 100,
                 2
             )
@@ -245,54 +278,103 @@ def calculate_ai_risk(
 
     except Exception as e:
 
-        print("⚠️ Probability error:", e)
-
-
-    # ========================================================
-    # RISK DESIGN
-    # ========================================================
-
-    risk_lower = risk.lower()
-
-
-    if risk_lower in ["danger", "high"]:
-
-        risk_colour = "red"
-        risk_symbol = "🔴"
-
-        risk_message = (
-            "The AI model has classified this case "
-            "as high risk. Please seek help from "
-            "a qualified healthcare professional promptly."
+        print(
+            "⚠️ Probability error:",
+            e
         )
 
 
-    elif risk_lower in ["medium", "moderate"]:
+    # ========================================================
+    # NORMALIZE RISK NAME
+    #
+    # Low      -> Safe
+    # Medium   -> Medium
+    # Danger   -> Danger
+    # High     -> Danger
+    # ========================================================
+
+    risk_lower = original_risk.lower().strip()
+
+
+    # --------------------------------------------------------
+    # SAFE
+    # --------------------------------------------------------
+
+    if risk_lower in [
+        "low",
+        "safe"
+    ]:
+
+        risk = "SAFE"
+
+        risk_colour = "green"
+
+        risk_symbol = "🟢"
+
+        risk_message = (
+            "The AI model has classified this case "
+            "as low risk. Continue monitoring your "
+            "health and seek professional advice if "
+            "your condition becomes worse."
+        )
+
+
+    # --------------------------------------------------------
+    # MEDIUM
+    # --------------------------------------------------------
+
+    elif risk_lower in [
+        "medium",
+        "moderate"
+    ]:
+
+        risk = "MEDIUM"
 
         risk_colour = "orange"
+
         risk_symbol = "🟡"
 
         risk_message = (
             "The AI model has classified this case "
             "as medium risk. Consider consulting "
-            "a healthcare professional."
+            "a qualified healthcare professional "
+            "for further evaluation."
         )
 
 
-    elif risk_lower in ["low", "safe"]:
+    # --------------------------------------------------------
+    # DANGER
+    # --------------------------------------------------------
 
-        risk_colour = "green"
-        risk_symbol = "🟢"
+    elif risk_lower in [
+        "danger",
+        "high"
+    ]:
+
+        risk = "DANGER"
+
+        risk_colour = "red"
+
+        risk_symbol = "🔴"
 
         risk_message = (
             "The AI model has classified this case "
-            "as low risk. Continue monitoring your health."
+            "as high risk. Please seek help from "
+            "a qualified healthcare professional "
+            "promptly."
         )
 
 
+    # --------------------------------------------------------
+    # UNKNOWN
+    # --------------------------------------------------------
+
     else:
 
+        risk = "UNKNOWN"
+
         risk_colour = "unknown"
+
         risk_symbol = "⚪"
 
         risk_message = (
@@ -307,13 +389,20 @@ def calculate_ai_risk(
 
     confidence = 0
 
+
     if risk_probabilities:
 
         confidence = round(
-            max(risk_probabilities.values()),
+            max(
+                risk_probabilities.values()
+            ),
             2
         )
 
+
+    # ========================================================
+    # RETURN
+    # ========================================================
 
     return (
         risk,
@@ -329,25 +418,37 @@ def calculate_ai_risk(
 # AI HELP
 # ============================================================
 
-@app.route("/ai-help", methods=["POST"])
+@app.route(
+    "/ai-help",
+    methods=["POST"]
+)
 def ai_help():
 
     data = request.get_json(
         silent=True
     ) or {}
 
+
     field = str(
-        data.get("field", "")
+        data.get(
+            "field",
+            ""
+        )
     ).lower()
 
+
     value = str(
-        data.get("value", "")
+        data.get(
+            "value",
+            ""
+        )
     ).strip()
 
 
     message = (
         "Please enter the information carefully. "
-        "If you are unsure, ask a qualified healthcare professional."
+        "If you are unsure, ask a qualified healthcare "
+        "professional."
     )
 
 
@@ -433,7 +534,10 @@ def ai_help():
 # EMERGENCY CHECK
 # ============================================================
 
-@app.route("/emergency-check", methods=["POST"])
+@app.route(
+    "/emergency-check",
+    methods=["POST"]
+)
 def emergency_check():
 
     data = request.get_json(
@@ -442,12 +546,20 @@ def emergency_check():
 
 
     severity = str(
-        data.get("severity", "")
+        data.get(
+            "severity",
+            ""
+        )
     )
 
+
     problem = str(
-        data.get("problem", "")
+        data.get(
+            "problem",
+            ""
+        )
     ).lower()
+
 
     temperature = data.get(
         "temperature",
@@ -456,18 +568,31 @@ def emergency_check():
 
 
     emergency_keywords = [
+
         "unconscious",
+
         "not breathing",
+
         "difficulty breathing",
+
         "breathing difficulty",
+
         "severe chest pain",
+
         "chest pain",
+
         "stroke",
+
         "seizure",
+
         "heavy bleeding",
+
         "severe bleeding",
+
         "fainting",
+
         "poisoning"
+
     ]
 
 
@@ -484,6 +609,7 @@ def emergency_check():
         if keyword in problem:
 
             emergency_detected = True
+
             break
 
 
@@ -497,7 +623,11 @@ def emergency_check():
 
             emergency_detected = True
 
-    except (ValueError, TypeError):
+
+    except (
+        ValueError,
+        TypeError
+    ):
 
         pass
 
@@ -548,40 +678,48 @@ def patient_submit():
         ""
     ).strip()
 
+
     phone = request.form.get(
         "phone",
         ""
     ).strip()
+
 
     gender = request.form.get(
         "gender",
         ""
     )
 
+
     marital_status = request.form.get(
         "marital_status",
         ""
     )
+
 
     children = request.form.get(
         "children",
         ""
     )
 
+
     guardian_name = request.form.get(
         "guardian_name",
         ""
     )
+
 
     problem = request.form.get(
         "problem",
         ""
     ).strip()
 
+
     previous_reports = request.form.get(
         "previous_reports",
         ""
     ).strip()
+
 
     previous_medicines = request.form.get(
         "previous_medicines",
@@ -602,7 +740,10 @@ def patient_submit():
             )
         )
 
-    except (ValueError, TypeError):
+    except (
+        ValueError,
+        TypeError
+    ):
 
         age = 0
 
@@ -620,7 +761,10 @@ def patient_submit():
             )
         )
 
-    except (ValueError, TypeError):
+    except (
+        ValueError,
+        TypeError
+    ):
 
         temperature = 37.0
 
@@ -638,14 +782,20 @@ def patient_submit():
             )
         )
 
-    except (ValueError, TypeError):
+    except (
+        ValueError,
+        TypeError
+    ):
 
         severity = 1
 
 
     severity = max(
         1,
-        min(severity, 3)
+        min(
+            severity,
+            3
+        )
     )
 
 
@@ -662,7 +812,10 @@ def patient_submit():
             )
         )
 
-    except (ValueError, TypeError):
+    except (
+        ValueError,
+        TypeError
+    ):
 
         duration_days = 1
 
@@ -678,7 +831,9 @@ def patient_submit():
     # ========================================================
 
     previous_medicine = (
-        1 if previous_medicines else 0
+        1
+        if previous_medicines
+        else 0
     )
 
 
@@ -700,6 +855,7 @@ def patient_submit():
             uploaded_file.filename
         )
 
+
         if filename:
 
             file_path = os.path.join(
@@ -707,13 +863,14 @@ def patient_submit():
                 filename
             )
 
+
             uploaded_file.save(
                 file_path
             )
 
 
     # ========================================================
-    # AI
+    # AI ANALYSIS
     # ========================================================
 
     (
@@ -724,11 +881,17 @@ def patient_submit():
         risk_probabilities,
         confidence
     ) = calculate_ai_risk(
+
         age,
+
         temperature,
+
         severity,
+
         duration_days,
+
         previous_medicine
+
     )
 
 
@@ -739,27 +902,44 @@ def patient_submit():
     insert_patient(
 
         patient_name,
+
         phone,
+
         age,
+
         gender,
+
         marital_status,
+
         children,
+
         guardian_name,
+
         problem,
+
         str(duration_days),
+
         previous_reports,
+
         previous_medicines,
+
         risk
 
     )
 
 
-    print("✅ Patient saved")
-    print("🤖 Risk:", risk)
+    print(
+        "✅ Patient saved"
+    )
+
+    print(
+        "🤖 Risk:",
+        risk
+    )
 
 
     # ========================================================
-    # RESULT
+    # RESULT PAGE
     # ========================================================
 
     return render_template(
@@ -783,9 +963,7 @@ def patient_submit():
         title=f"AI Risk Analysis: {risk}",
 
         message=(
-            "Your health information has been "
-            "analyzed by the AI model, "
-            f"{patient_name}."
+            f"{risk_symbol} {risk}"
         )
 
     )
@@ -797,9 +975,12 @@ def patient_submit():
 
 def load_dataset():
 
-    if not os.path.exists(DATASET_PATH):
+    if not os.path.exists(
+        DATASET_PATH
+    ):
 
-        return None, (
+        return (
+            None,
             "medical_dataset.csv was not found "
             "inside the data folder."
         )
@@ -811,11 +992,18 @@ def load_dataset():
             DATASET_PATH
         )
 
-        return df, None
+        return (
+            df,
+            None
+        )
+
 
     except Exception as e:
 
-        return None, f"Dataset loading error: {e}"
+        return (
+            None,
+            f"Dataset loading error: {e}"
+        )
 
 
 # ============================================================
@@ -827,24 +1015,44 @@ def create_graphs(df):
     graph_files = []
 
 
+    # ========================================================
     # AGE
+    # ========================================================
+
     if "age" in df.columns:
 
-        plt.figure(figsize=(9, 5))
+        plt.figure(
+            figsize=(9, 5)
+        )
+
 
         plt.hist(
+
             pd.to_numeric(
                 df["age"],
                 errors="coerce"
             ).dropna(),
+
             bins=15
+
         )
 
-        plt.title("Age Distribution")
-        plt.xlabel("Age")
-        plt.ylabel("Number of Patients")
+
+        plt.title(
+            "Age Distribution"
+        )
+
+        plt.xlabel(
+            "Age"
+        )
+
+        plt.ylabel(
+            "Number of Patients"
+        )
+
 
         plt.tight_layout()
+
 
         plt.savefig(
             os.path.join(
@@ -853,29 +1061,53 @@ def create_graphs(df):
             )
         )
 
+
         plt.close()
 
-        graph_files.append("age.png")
+
+        graph_files.append(
+            "age.png"
+        )
 
 
+    # ========================================================
     # TEMPERATURE
+    # ========================================================
+
     if "temperature" in df.columns:
 
-        plt.figure(figsize=(9, 5))
+        plt.figure(
+            figsize=(9, 5)
+        )
+
 
         plt.hist(
+
             pd.to_numeric(
                 df["temperature"],
                 errors="coerce"
             ).dropna(),
+
             bins=15
+
         )
 
-        plt.title("Temperature Distribution")
-        plt.xlabel("Temperature (°C)")
-        plt.ylabel("Number of Patients")
+
+        plt.title(
+            "Temperature Distribution"
+        )
+
+        plt.xlabel(
+            "Temperature (°C)"
+        )
+
+        plt.ylabel(
+            "Number of Patients"
+        )
+
 
         plt.tight_layout()
+
 
         plt.savefig(
             os.path.join(
@@ -884,25 +1116,48 @@ def create_graphs(df):
             )
         )
 
+
         plt.close()
 
-        graph_files.append("temperature.png")
+
+        graph_files.append(
+            "temperature.png"
+        )
 
 
+    # ========================================================
     # SEVERITY
+    # ========================================================
+
     if "severity" in df.columns:
 
-        plt.figure(figsize=(9, 5))
+        plt.figure(
+            figsize=(9, 5)
+        )
 
-        df["severity"].value_counts().sort_index().plot(
+
+        df[
+            "severity"
+        ].value_counts().sort_index().plot(
             kind="bar"
         )
 
-        plt.title("Severity Distribution")
-        plt.xlabel("Severity")
-        plt.ylabel("Patients")
+
+        plt.title(
+            "Severity Distribution"
+        )
+
+        plt.xlabel(
+            "Severity"
+        )
+
+        plt.ylabel(
+            "Patients"
+        )
+
 
         plt.tight_layout()
+
 
         plt.savefig(
             os.path.join(
@@ -911,17 +1166,26 @@ def create_graphs(df):
             )
         )
 
+
         plt.close()
 
-        graph_files.append("severity.png")
+
+        graph_files.append(
+            "severity.png"
+        )
 
 
+    # ========================================================
     # DURATION
+    # ========================================================
+
     duration_column = None
+
 
     if "duration_days" in df.columns:
 
         duration_column = "duration_days"
+
 
     elif "duration" in df.columns:
 
@@ -930,21 +1194,38 @@ def create_graphs(df):
 
     if duration_column:
 
-        plt.figure(figsize=(9, 5))
+        plt.figure(
+            figsize=(9, 5)
+        )
+
 
         plt.hist(
+
             pd.to_numeric(
                 df[duration_column],
                 errors="coerce"
             ).dropna(),
+
             bins=15
+
         )
 
-        plt.title("Duration Distribution")
-        plt.xlabel("Duration (Days)")
-        plt.ylabel("Patients")
+
+        plt.title(
+            "Duration Distribution"
+        )
+
+        plt.xlabel(
+            "Duration (Days)"
+        )
+
+        plt.ylabel(
+            "Patients"
+        )
+
 
         plt.tight_layout()
+
 
         plt.savefig(
             os.path.join(
@@ -953,17 +1234,26 @@ def create_graphs(df):
             )
         )
 
+
         plt.close()
 
-        graph_files.append("duration.png")
+
+        graph_files.append(
+            "duration.png"
+        )
 
 
+    # ========================================================
     # MEDICINE
+    # ========================================================
+
     medicine_column = None
+
 
     if "previous_medicine" in df.columns:
 
         medicine_column = "previous_medicine"
+
 
     elif "previous_medicines" in df.columns:
 
@@ -972,17 +1262,33 @@ def create_graphs(df):
 
     if medicine_column:
 
-        plt.figure(figsize=(9, 5))
+        plt.figure(
+            figsize=(9, 5)
+        )
 
-        df[medicine_column].value_counts().plot(
+
+        df[
+            medicine_column
+        ].value_counts().plot(
             kind="bar"
         )
 
-        plt.title("Previous Medicine")
-        plt.xlabel("Medicine")
-        plt.ylabel("Patients")
+
+        plt.title(
+            "Previous Medicine"
+        )
+
+        plt.xlabel(
+            "Medicine"
+        )
+
+        plt.ylabel(
+            "Patients"
+        )
+
 
         plt.tight_layout()
+
 
         plt.savefig(
             os.path.join(
@@ -991,25 +1297,48 @@ def create_graphs(df):
             )
         )
 
+
         plt.close()
 
-        graph_files.append("medicine.png")
+
+        graph_files.append(
+            "medicine.png"
+        )
 
 
+    # ========================================================
     # RISK
+    # ========================================================
+
     if "risk" in df.columns:
 
-        plt.figure(figsize=(9, 5))
+        plt.figure(
+            figsize=(9, 5)
+        )
 
-        df["risk"].value_counts().plot(
+
+        df[
+            "risk"
+        ].value_counts().plot(
             kind="bar"
         )
 
-        plt.title("Risk Distribution")
-        plt.xlabel("Risk")
-        plt.ylabel("Patients")
+
+        plt.title(
+            "Risk Distribution"
+        )
+
+        plt.xlabel(
+            "Risk"
+        )
+
+        plt.ylabel(
+            "Patients"
+        )
+
 
         plt.tight_layout()
+
 
         plt.savefig(
             os.path.join(
@@ -1018,9 +1347,13 @@ def create_graphs(df):
             )
         )
 
+
         plt.close()
 
-        graph_files.append("risk.png")
+
+        graph_files.append(
+            "risk.png"
+        )
 
 
     return graph_files
@@ -1030,7 +1363,9 @@ def create_graphs(df):
 # ANALYTICS PAGE
 # ============================================================
 
-@app.route("/analytics")
+@app.route(
+    "/analytics"
+)
 def analytics():
 
     df, error = load_dataset()
@@ -1039,37 +1374,55 @@ def analytics():
     if df is None:
 
         return render_template(
+
             "analytics.html",
+
             error=error,
+
             total_records=0,
+
             average_age=0,
+
             average_temperature=0,
+
             model_accuracy="N/A",
+
             safe_count=0,
+
             medium_count=0,
+
             danger_count=0,
+
             age_result=None
+
         )
 
 
-    create_graphs(df)
+    create_graphs(
+        df
+    )
 
 
     # ========================================================
     # SUMMARY
     # ========================================================
 
-    total_records = len(df)
+    total_records = len(
+        df
+    )
 
 
     if "age" in df.columns:
 
         average_age = round(
+
             pd.to_numeric(
                 df["age"],
                 errors="coerce"
             ).mean(),
+
             2
+
         )
 
     else:
@@ -1080,11 +1433,14 @@ def analytics():
     if "temperature" in df.columns:
 
         average_temperature = round(
+
             pd.to_numeric(
                 df["temperature"],
                 errors="coerce"
             ).mean(),
+
             2
+
         )
 
     else:
@@ -1097,27 +1453,51 @@ def analytics():
     # ========================================================
 
     safe_count = 0
+
     medium_count = 0
+
     danger_count = 0
 
 
     if "risk" in df.columns:
 
-        for risk_name, count in df["risk"].value_counts().items():
+        for risk_name, count in df[
+            "risk"
+        ].value_counts().items():
 
-            name = str(risk_name).lower()
+            name = str(
+                risk_name
+            ).lower()
 
-            if name in ["low", "safe"]:
 
-                safe_count += int(count)
+            if name in [
+                "low",
+                "safe"
+            ]:
 
-            elif name in ["medium", "moderate"]:
+                safe_count += int(
+                    count
+                )
 
-                medium_count += int(count)
 
-            elif name in ["danger", "high"]:
+            elif name in [
+                "medium",
+                "moderate"
+            ]:
 
-                danger_count += int(count)
+                medium_count += int(
+                    count
+                )
+
+
+            elif name in [
+                "danger",
+                "high"
+            ]:
+
+                danger_count += int(
+                    count
+                )
 
 
     return render_template(
@@ -1161,29 +1541,45 @@ def age_analysis():
     if df is None:
 
         return render_template(
+
             "analytics.html",
+
             error=error,
+
             total_records=0,
+
             average_age=0,
+
             average_temperature=0,
+
             model_accuracy="N/A",
+
             safe_count=0,
+
             medium_count=0,
+
             danger_count=0,
+
             age_result=None
+
         )
 
 
     try:
 
         selected_age = int(
+
             request.form.get(
                 "age",
                 0
             )
+
         )
 
-    except (ValueError, TypeError):
+    except (
+        ValueError,
+        TypeError
+    ):
 
         selected_age = 0
 
@@ -1191,22 +1587,38 @@ def age_analysis():
     if "age" not in df.columns:
 
         return render_template(
+
             "analytics.html",
+
             error="Age column not found in dataset.",
-            total_records=len(df),
+
+            total_records=len(
+                df
+            ),
+
             average_age=0,
+
             average_temperature=0,
+
             model_accuracy="N/A",
+
             safe_count=0,
+
             medium_count=0,
+
             danger_count=0,
+
             age_result=None
+
         )
 
 
     df["age"] = pd.to_numeric(
+
         df["age"],
+
         errors="coerce"
+
     )
 
 
@@ -1215,11 +1627,13 @@ def age_analysis():
     ]
 
 
-    total = len(age_data)
+    total = len(
+        age_data
+    )
 
 
     # ========================================================
-    # AGE AVERAGE TEMPERATURE
+    # AVERAGE TEMPERATURE
     # ========================================================
 
     if (
@@ -1228,11 +1642,17 @@ def age_analysis():
     ):
 
         average_temperature = round(
+
             pd.to_numeric(
+
                 age_data["temperature"],
+
                 errors="coerce"
+
             ).mean(),
+
             2
+
         )
 
     else:
@@ -1250,11 +1670,17 @@ def age_analysis():
     ):
 
         average_severity = round(
+
             pd.to_numeric(
+
                 age_data["severity"],
+
                 errors="coerce"
+
             ).mean(),
+
             2
+
         )
 
     else:
@@ -1268,9 +1694,11 @@ def age_analysis():
 
     duration_column = None
 
+
     if "duration_days" in age_data.columns:
 
         duration_column = "duration_days"
+
 
     elif "duration" in age_data.columns:
 
@@ -1283,11 +1711,19 @@ def age_analysis():
     ):
 
         average_duration = round(
+
             pd.to_numeric(
-                age_data[duration_column],
+
+                age_data[
+                    duration_column
+                ],
+
                 errors="coerce"
+
             ).mean(),
+
             2
+
         )
 
     else:
@@ -1301,12 +1737,13 @@ def age_analysis():
 
     medicine_percentage = 0
 
-
     medicine_column = None
+
 
     if "previous_medicine" in age_data.columns:
 
         medicine_column = "previous_medicine"
+
 
     elif "previous_medicines" in age_data.columns:
 
@@ -1318,23 +1755,35 @@ def age_analysis():
         and medicine_column
     ):
 
-        values = age_data[medicine_column]
+        values = age_data[
+            medicine_column
+        ]
 
 
-        if pd.api.types.is_numeric_dtype(values):
+        if pd.api.types.is_numeric_dtype(
+            values
+        ):
 
             medicine_percentage = round(
+
                 pd.to_numeric(
+
                     values,
+
                     errors="coerce"
+
                 ).fillna(0).mean() * 100,
+
                 2
+
             )
 
         else:
 
             medicine_percentage = round(
+
                 (
+
                     values.astype(str)
                     .str.strip()
                     .str.lower()
@@ -1344,8 +1793,11 @@ def age_analysis():
                         "true"
                     ])
                     .mean()
+
                 ) * 100,
+
                 2
+
             )
 
 
@@ -1362,7 +1814,9 @@ def age_analysis():
     ):
 
         high_risk_percentage = round(
+
             (
+
                 age_data["risk"]
                 .astype(str)
                 .str.lower()
@@ -1371,8 +1825,11 @@ def age_analysis():
                     "high"
                 ])
                 .mean()
+
             ) * 100,
+
             2
+
         )
 
 
@@ -1396,54 +1853,90 @@ def age_analysis():
 
         "high_risk_percentage":
             high_risk_percentage
+
     }
 
 
     # ========================================================
-    # COUNTS
+    # RISK COUNTS
     # ========================================================
 
     safe_count = 0
+
     medium_count = 0
+
     danger_count = 0
 
 
     if "risk" in df.columns:
 
-        for risk_name, count in df["risk"].value_counts().items():
+        for risk_name, count in df[
+            "risk"
+        ].value_counts().items():
 
-            name = str(risk_name).lower()
+            name = str(
+                risk_name
+            ).lower()
 
-            if name in ["low", "safe"]:
 
-                safe_count += int(count)
+            if name in [
+                "low",
+                "safe"
+            ]:
 
-            elif name in ["medium", "moderate"]:
+                safe_count += int(
+                    count
+                )
 
-                medium_count += int(count)
 
-            elif name in ["danger", "high"]:
+            elif name in [
+                "medium",
+                "moderate"
+            ]:
 
-                danger_count += int(count)
+                medium_count += int(
+                    count
+                )
+
+
+            elif name in [
+                "danger",
+                "high"
+            ]:
+
+                danger_count += int(
+                    count
+                )
 
 
     return render_template(
 
         "analytics.html",
 
-        total_records=len(df),
+        total_records=len(
+            df
+        ),
 
         average_age=round(
+
             df["age"].mean(),
+
             2
+
         ),
 
         average_temperature=round(
+
             pd.to_numeric(
+
                 df["temperature"],
+
                 errors="coerce"
+
             ).mean(),
+
             2
+
         ) if "temperature" in df.columns else 0,
 
         model_accuracy="N/A",
@@ -1486,30 +1979,39 @@ def appointment():
 )
 def appointment_submit():
 
+    # --------------------------------------------------------
+    # GET FORM DATA
+    # --------------------------------------------------------
+
     patient_name = request.form.get(
         "patient_name",
         ""
     ).strip()
+
 
     phone = request.form.get(
         "phone",
         ""
     ).strip()
 
+
     doctor = request.form.get(
         "doctor",
         ""
     ).strip()
 
+
     appointment_date = request.form.get(
         "appointment_date",
         ""
-    )
+    ).strip()
+
 
     appointment_time = request.form.get(
         "appointment_time",
         ""
-    )
+    ).strip()
+
 
     reason = request.form.get(
         "reason",
@@ -1517,30 +2019,168 @@ def appointment_submit():
     ).strip()
 
 
-    insert_appointment(
+    # ========================================================
+    # VALIDATION
+    # ========================================================
 
-        patient_name,
-        phone,
-        reason,
-        doctor,
-        appointment_date,
-        appointment_time
+    if not patient_name:
 
-    )
+        return render_template(
 
+            "appointment.html",
+
+            error="Please enter patient name."
+
+        )
+
+
+    if not phone:
+
+        return render_template(
+
+            "appointment.html",
+
+            error="Please enter contact number."
+
+        )
+
+
+    if not doctor:
+
+        return render_template(
+
+            "appointment.html",
+
+            error="Please select a doctor."
+
+        )
+
+
+    if not appointment_date:
+
+        return render_template(
+
+            "appointment.html",
+
+            error="Please select appointment date."
+
+        )
+
+
+    if not appointment_time:
+
+        return render_template(
+
+            "appointment.html",
+
+            error="Please select appointment time."
+
+        )
+
+
+    # ========================================================
+    # SAVE APPOINTMENT
+    # ========================================================
+
+    try:
+
+        insert_appointment(
+
+            patient_name,
+
+            phone,
+
+            reason,
+
+            doctor,
+
+            appointment_date,
+
+            appointment_time
+
+        )
+
+
+        print(
+            "======================================"
+        )
+
+        print(
+            "✅ APPOINTMENT BOOKED SUCCESSFULLY"
+        )
+
+        print(
+            "👤 Patient:",
+            patient_name
+        )
+
+        print(
+            "👨‍⚕️ Doctor:",
+            doctor
+        )
+
+        print(
+            "📅 Date:",
+            appointment_date
+        )
+
+        print(
+            "⏰ Time:",
+            appointment_time
+        )
+
+        print(
+            "======================================"
+        )
+
+
+    except Exception as e:
+
+        print(
+            "❌ Appointment booking error:",
+            e
+        )
+
+
+        return render_template(
+
+            "appointment.html",
+
+            error=(
+                "Unable to book the appointment. "
+                "Please try again."
+            )
+
+        )
+
+
+    # ========================================================
+    # CONFIRMATION MESSAGE
+    # ========================================================
 
     confirmation_message = (
+
+        f"✅ Appointment successfully booked for "
+        f"{patient_name}! "
+
         f"Your appointment with {doctor} "
         f"has been booked successfully for "
         f"{appointment_date} at {appointment_time}."
+
     )
 
+
+    # ========================================================
+    # SHOW CONFIRMATION PAGE
+    # ========================================================
 
     return render_template(
 
         "message.html",
 
-        risk="Appointment Booked",
+        patient_name=patient_name,
+
+        risk="APPOINTMENT BOOKED",
 
         risk_colour="green",
 
@@ -1548,21 +2188,23 @@ def appointment_submit():
 
         risk_message=confirmation_message,
 
-        confidence=100,
+        # 0 means AI confidence will NOT be shown
+        confidence=0,
 
         risk_probabilities={},
 
         title="Appointment Confirmed",
 
         message=(
-            "Your appointment has been saved successfully."
+            f"✅ Appointment Successfully Booked "
+            f"for {patient_name}!"
         )
 
     )
 
 
 # ============================================================
-# 🚑 EMERGENCY VEHICLE BOOKING PAGE
+# EMERGENCY VEHICLE BOOKING PAGE
 # ============================================================
 
 @app.route(
@@ -1577,7 +2219,7 @@ def emergency_vehicle():
 
 
 # ============================================================
-# 🚑 EMERGENCY VEHICLE BOOKING SUBMISSION
+# EMERGENCY VEHICLE BOOKING SUBMISSION
 # ============================================================
 
 @app.route(
@@ -1641,40 +2283,55 @@ def emergency_vehicle_submit():
     if not patient_name:
 
         return render_template(
+
             "emergency_vehicle.html",
+
             error="Please enter patient name."
+
         )
 
 
     if not phone:
 
         return render_template(
+
             "emergency_vehicle.html",
+
             error="Please enter contact number."
+
         )
 
 
     if not vehicle_type:
 
         return render_template(
+
             "emergency_vehicle.html",
+
             error="Please select an emergency vehicle."
+
         )
 
 
     if not pickup_location:
 
         return render_template(
+
             "emergency_vehicle.html",
+
             error="Please enter pickup location."
+
         )
 
 
     if not destination:
 
         return render_template(
+
             "emergency_vehicle.html",
+
             error="Please enter destination hospital."
+
         )
 
 
@@ -1704,6 +2361,7 @@ def emergency_vehicle_submit():
 
         )
 
+
         print(
             "🚑 Emergency vehicle booking saved successfully"
         )
@@ -1715,6 +2373,7 @@ def emergency_vehicle_submit():
             "❌ Emergency vehicle booking error:",
             e
         )
+
 
         return render_template(
 
@@ -1736,8 +2395,10 @@ def emergency_vehicle_submit():
 
         f"Emergency vehicle request for "
         f"{patient_name} has been submitted successfully. "
+
         f"{vehicle_type} has been requested from "
         f"{pickup_location} to {destination} "
+
         f"on {booking_date} at {booking_time}."
 
     )
@@ -1749,7 +2410,7 @@ def emergency_vehicle_submit():
 
         patient_name=patient_name,
 
-        risk="Emergency Vehicle Requested",
+        risk="EMERGENCY VEHICLE REQUESTED",
 
         risk_colour="red",
 
@@ -1757,22 +2418,23 @@ def emergency_vehicle_submit():
 
         risk_message=confirmation_message,
 
-        confidence=100,
+        # Do not show AI confidence
+        confidence=0,
 
         risk_probabilities={},
 
         title="🚑 Emergency Vehicle Request",
 
         message=(
-            "Your emergency vehicle request "
-            "has been recorded successfully."
+            f"🚑 Emergency Vehicle Requested "
+            f"for {patient_name}"
         )
 
     )
 
 
 # ============================================================
-# 🚑 EMERGENCY VEHICLE LIST
+# EMERGENCY VEHICLE LIST
 # ============================================================
 
 @app.route(
@@ -1793,7 +2455,7 @@ def emergency_vehicles():
 
 
 # ============================================================
-# DOCTOR LOGIN
+# DOCTOR LOGIN PAGE
 # ============================================================
 
 @app.route(
@@ -1807,6 +2469,10 @@ def doctor_login_page():
     )
 
 
+# ============================================================
+# DOCTOR LOGIN SUBMISSION
+# ============================================================
+
 @app.route(
     "/doctor-login",
     methods=["POST"]
@@ -1818,27 +2484,40 @@ def doctor_login_submit():
         ""
     ).strip()
 
+
     password = request.form.get(
         "password",
         ""
     ).strip()
 
-    doctor = get_doctor_by_id(doctor_id)
+
+    doctor = get_doctor_by_id(
+        doctor_id
+    )
+
 
     if doctor is not None:
 
         stored_password = doctor[3]
 
+
         if check_password_hash(
+
             stored_password,
+
             password
+
         ):
 
             return render_doctor_dashboard()
 
+
     return render_template(
+
         "doctor_loginpage.html",
+
         error="Invalid Doctor ID or Password"
+
     )
 
 
@@ -1852,10 +2531,16 @@ def render_doctor_dashboard():
 
 
     booked_count = sum(
+
         1
+
         for appointment_data in appointments
-        if len(appointment_data) > 7
-        and appointment_data[7] == "Booked"
+
+        if (
+            len(appointment_data) > 7
+            and appointment_data[7] == "Booked"
+        )
+
     )
 
 
@@ -1869,6 +2554,10 @@ def render_doctor_dashboard():
 
     )
 
+
+# ============================================================
+# DOCTOR DASHBOARD ROUTE
+# ============================================================
 
 @app.route(
     "/doctor-dashboard"
@@ -1891,17 +2580,24 @@ def patient_details(
 ):
 
     patient = get_patient(
+
         patient_name,
+
         phone
+
     )
 
 
     if patient is None:
 
         return render_template(
+
             "patient_details.html",
+
             patient=None,
+
             error="Patient details not found."
+
         )
 
 
@@ -1915,19 +2611,41 @@ def patient_details(
 
 
 # ============================================================
-# RUN
+# RUN APPLICATION
 # ============================================================
 
 if __name__ == "__main__":
 
     print("")
-    print("======================================")
-    print("🩺 SAVE LIFE MEDICAL SYSTEM")
-    print("======================================")
-    print("🌐 http://127.0.0.1:5000")
-    print("👨‍⚕️ Doctor ID: doctor")
-    print("🔐 Password: 1234")
-    print("======================================")
+
+    print(
+        "======================================"
+    )
+
+    print(
+        "🩺 SAVE LIFE MEDICAL SYSTEM"
+    )
+
+    print(
+        "======================================"
+    )
+
+    print(
+        "🌐 http://127.0.0.1:5000"
+    )
+
+    print(
+        "👨‍⚕️ Doctor ID: doctor"
+    )
+
+    print(
+        "🔐 Password: 1234"
+    )
+
+    print(
+        "======================================"
+    )
+
 
     app.run(
         debug=True
