@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
 
     <meta charset="UTF-8">
@@ -19,9 +18,7 @@
         }
 
         body {
-
             font-family: Arial, sans-serif;
-
             min-height: 100vh;
 
             background:
@@ -33,19 +30,14 @@
                 );
 
             display: flex;
-
             justify-content: center;
-
             align-items: center;
 
             padding: 30px;
         }
 
-
         .container {
-
             width: 100%;
-
             max-width: 850px;
 
             background: white;
@@ -59,117 +51,78 @@
                 rgba(150, 0, 0, 0.15);
         }
 
-
         .header {
-
             text-align: center;
-
             margin-bottom: 30px;
         }
 
-
         .ambulance {
-
             font-size: 65px;
-
             margin-bottom: 10px;
         }
-
 
         h1 {
-
             color: #c62828;
-
             font-size: 32px;
-
             margin-bottom: 10px;
         }
 
-
         .subtitle {
-
             color: #666;
-
             font-size: 16px;
         }
 
-
         .emergency-box {
-
             background: #fff0f0;
-
             border-left: 6px solid #e53935;
 
             padding: 18px;
-
             border-radius: 12px;
 
             margin-bottom: 25px;
 
             color: #8e0000;
-
             line-height: 1.6;
         }
 
-
         .form-grid {
-
             display: grid;
-
-            grid-template-columns:
-                repeat(2, 1fr);
-
+            grid-template-columns: repeat(2, 1fr);
             gap: 20px;
         }
 
-
         .form-group {
-
             display: flex;
-
             flex-direction: column;
         }
 
-
         .full {
-
             grid-column: 1 / -1;
         }
 
-
         label {
-
             font-weight: bold;
-
             color: #333;
-
             margin-bottom: 8px;
         }
-
 
         input,
         select,
         textarea {
-
             width: 100%;
 
             padding: 13px;
 
             border: 1px solid #ddd;
-
             border-radius: 10px;
 
             font-size: 15px;
-
-            outline: none;
-
-            transition: 0.3s;
         }
-
 
         input:focus,
         select:focus,
         textarea:focus {
+            outline: none;
 
             border-color: #e53935;
 
@@ -178,30 +131,18 @@
                 rgba(229, 57, 53, 0.1);
         }
 
-
         textarea {
-
             resize: vertical;
-
             min-height: 100px;
         }
 
-
         .vehicle-options {
-
             display: grid;
-
-            grid-template-columns:
-                repeat(3, 1fr);
-
+            grid-template-columns: repeat(3, 1fr);
             gap: 12px;
-
-            margin-top: 5px;
         }
 
-
         .vehicle-card {
-
             border: 2px solid #eee;
 
             padding: 15px;
@@ -215,35 +156,23 @@
             transition: 0.3s;
         }
 
-
         .vehicle-card:hover {
-
             border-color: #e53935;
-
             background: #fff5f5;
         }
 
-
         .vehicle-card input {
-
             width: auto;
-
             margin-bottom: 8px;
         }
 
-
         .vehicle-icon {
-
             font-size: 35px;
-
             display: block;
-
             margin-bottom: 5px;
         }
 
-
         .book-btn {
-
             width: 100%;
 
             border: none;
@@ -264,49 +193,36 @@
             color: white;
 
             font-size: 18px;
-
             font-weight: bold;
 
             cursor: pointer;
-
-            transition: 0.3s;
         }
-
 
         .book-btn:hover {
-
             transform: translateY(-2px);
-
-            box-shadow:
-                0 8px 20px
-                rgba(183, 28, 28, 0.3);
         }
 
+        .navigation {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
 
-        .back-btn {
+            margin-top: 20px;
+        }
 
-            display: block;
-
-            text-align: center;
-
-            margin-top: 18px;
-
+        .navigation a {
             text-decoration: none;
-
             color: #555;
-
             font-weight: bold;
+            padding: 8px;
         }
 
-
-        .back-btn:hover {
-
+        .navigation a:hover {
             color: #d32f2f;
         }
 
-
         .note {
-
             margin-top: 20px;
 
             padding: 15px;
@@ -322,29 +238,25 @@
             line-height: 1.5;
         }
 
-
-        @media(max-width: 650px) {
+        @media(max-width:650px) {
 
             .form-grid {
-
                 grid-template-columns: 1fr;
             }
-
 
             .vehicle-options {
-
                 grid-template-columns: 1fr;
             }
 
+            .full {
+                grid-column: auto;
+            }
 
             .container {
-
                 padding: 22px;
             }
 
-
             h1 {
-
                 font-size: 26px;
             }
         }
@@ -353,11 +265,9 @@
 
 </head>
 
-
 <body>
 
 <div class="container">
-
 
     <div class="header">
 
@@ -390,20 +300,13 @@
 
         This booking form is for requesting
         emergency transportation.
-        
+
     </div>
 
 
-    <form
-        action="/emergency-vehicle"
-        method="POST"
-    >
-
+    <form action="/emergency-vehicle" method="POST">
 
         <div class="form-grid">
-
-
-            <!-- PATIENT NAME -->
 
             <div class="form-group">
 
@@ -422,8 +325,6 @@
             </div>
 
 
-            <!-- PHONE -->
-
             <div class="form-group">
 
                 <label for="phone">
@@ -441,17 +342,13 @@
             </div>
 
 
-            <!-- VEHICLE -->
-
             <div class="form-group full">
 
                 <label>
                     🚑 Select Emergency Vehicle
                 </label>
 
-
                 <div class="vehicle-options">
-
 
                     <label class="vehicle-card">
 
@@ -528,13 +425,10 @@
 
                     </label>
 
-
                 </div>
 
             </div>
 
-
-            <!-- PICKUP -->
 
             <div class="form-group">
 
@@ -553,8 +447,6 @@
             </div>
 
 
-            <!-- DESTINATION -->
-
             <div class="form-group">
 
                 <label for="destination">
@@ -572,8 +464,6 @@
             </div>
 
 
-            <!-- DATE -->
-
             <div class="form-group">
 
                 <label for="booking_date">
@@ -589,8 +479,6 @@
 
             </div>
 
-
-            <!-- TIME -->
 
             <div class="form-group">
 
@@ -608,8 +496,6 @@
             </div>
 
 
-            <!-- REASON -->
-
             <div class="form-group full">
 
                 <label for="emergency_reason">
@@ -625,7 +511,6 @@
 
             </div>
 
-
         </div>
 
 
@@ -633,23 +518,35 @@
             type="submit"
             class="book-btn"
         >
-
             🚑 BOOK EMERGENCY VEHICLE
-
         </button>
-
 
     </form>
 
 
-    <a
-        href="/patient"
-        class="back-btn"
-    >
+    <div class="navigation">
 
-        ← Back to Patient Page
+        <a href="/">
+            🏠 Home
+        </a>
 
-    </a>
+        <a href="/patient">
+            🩺 Patient
+        </a>
+
+        <a href="/appointment">
+            📅 Appointment
+        </a>
+
+        <a href="/emergency-vehicles">
+            📋 View Requests
+        </a>
+
+        <a href="/doctor-dashboard">
+            👨‍⚕️ Doctor Dashboard
+        </a>
+
+    </div>
 
 
     <div class="note">
@@ -663,9 +560,7 @@
 
     </div>
 
-
 </div>
 
 </body>
-
 </html>
