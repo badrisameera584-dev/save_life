@@ -17,13 +17,14 @@
         }
 
         body {
-
             margin: 0;
+
             min-height: 100vh;
 
             font-family: Arial, sans-serif;
 
             display: flex;
+
             justify-content: center;
             align-items: center;
 
@@ -40,9 +41,7 @@
             background-position: center;
         }
 
-
         .login-box {
-
             width: min(420px, 100%);
 
             background: white;
@@ -58,40 +57,36 @@
             text-align: center;
         }
 
-
         .logo {
             font-size: 55px;
         }
-
 
         h1 {
             color: #087f8c;
             margin: 5px 0;
         }
 
-
         .subtitle {
             color: #666;
             margin-bottom: 25px;
         }
-
 
         .field {
             text-align: left;
             margin-bottom: 18px;
         }
 
-
         label {
             display: block;
+
             font-weight: bold;
+
             margin-bottom: 7px;
+
             color: #234;
         }
 
-
         input {
-
             width: 100%;
 
             padding: 13px;
@@ -104,16 +99,12 @@
             font-size: 15px;
         }
 
-
         input:focus {
-
             outline: none;
             border-color: #087f8c;
         }
 
-
         button {
-
             width: 100%;
 
             padding: 13px;
@@ -133,15 +124,17 @@
             cursor: pointer;
         }
 
-
         button:hover {
             background: #06656d;
         }
 
+        .error {
+            background: #fff0f1;
 
-        .message {
+            color: #dc3545;
 
-            display: none;
+            border:
+                1px solid #dc3545;
 
             padding: 12px;
 
@@ -152,36 +145,28 @@
             font-weight: bold;
         }
 
-
-        .error-message {
-
-            background: #fff0f1;
-
-            color: #dc3545;
-
-            border:
-                1px solid #dc3545;
-        }
-
-
-        .success-message {
-
+        .success {
             background: #e8f7fa;
 
             color: #087f8c;
 
             border:
                 1px solid #087f8c;
-        }
 
+            padding: 12px;
+
+            border-radius: 10px;
+
+            margin-bottom: 18px;
+
+            font-weight: bold;
+        }
 
         .back {
             margin-top: 20px;
         }
 
-
         .back a {
-
             color: #087f8c;
 
             text-decoration: none;
@@ -189,14 +174,7 @@
             font-weight: bold;
         }
 
-
-        .back a:hover {
-            text-decoration: underline;
-        }
-
-
         .note {
-
             margin-top: 20px;
 
             font-size: 12px;
@@ -208,50 +186,45 @@
 
 </head>
 
-
 <body>
 
-
 <div class="login-box">
-
 
     <div class="logo">
         👨‍⚕️
     </div>
 
-
     <h1>
         SAVE LIFE
     </h1>
-
 
     <div class="subtitle">
         Doctor Dashboard Login
     </div>
 
 
-    <!-- Error message -->
+    {% if error %}
 
-    <div
-        id="errorMessage"
-        class="message error-message"
-    >
-        ❌ Please enter your Doctor ID and Password.
+    <div class="error">
+        ❌ {{ error }}
     </div>
 
+    {% endif %}
 
-    <!-- Information message -->
 
-    <div
-        id="infoMessage"
-        class="message success-message"
-    >
-        ℹ️ Doctor authentication requires the Flask backend.
+    {% if message %}
+
+    <div class="success">
+        ℹ️ {{ message }}
     </div>
 
+    {% endif %}
 
-    <form id="doctorLoginForm">
 
+    <form
+        action="/doctor-login"
+        method="POST"
+    >
 
         <div class="field">
 
@@ -291,13 +264,12 @@
             🔐 Login
         </button>
 
-
     </form>
 
 
     <div class="back">
 
-        <a href="index.html">
+        <a href="/">
             ← Back to Home
         </a>
 
@@ -308,64 +280,7 @@
         Doctor access only
     </div>
 
-
 </div>
 
-
-<script>
-
-document
-    .getElementById("doctorLoginForm")
-    .addEventListener("submit", function(event) {
-
-        event.preventDefault();
-
-        const doctorId =
-            document.getElementById("doctor_id").value.trim();
-
-        const password =
-            document.getElementById("password").value.trim();
-
-        const errorMessage =
-            document.getElementById("errorMessage");
-
-        const infoMessage =
-            document.getElementById("infoMessage");
-
-
-        errorMessage.style.display = "none";
-        infoMessage.style.display = "none";
-
-
-        if (doctorId === "" || password === "") {
-
-            errorMessage.style.display = "block";
-
-            errorMessage.textContent =
-                "❌ Please enter your Doctor ID and Password.";
-
-            return;
-        }
-
-
-        /*
-         * GitHub Pages cannot run Flask/Python.
-         *
-         * Therefore this static page cannot verify
-         * the Doctor ID and password using your
-         * Python backend.
-         */
-
-        infoMessage.style.display = "block";
-
-        infoMessage.textContent =
-            "ℹ️ Login requires your Flask backend to be running.";
-
-    });
-
-</script>
-
-
 </body>
-
 </html>
