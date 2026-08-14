@@ -10,16 +10,13 @@
 
 <title>Doctor Dashboard - SAVE LIFE</title>
 
-
 <style>
 
 * {
     box-sizing: border-box;
 }
 
-
 body {
-
     margin: 0;
 
     font-family: Arial, sans-serif;
@@ -29,13 +26,7 @@ body {
     color: #233;
 }
 
-
-/* =========================
-   HEADER
-========================= */
-
 .header {
-
     background: #087f8c;
 
     color: white;
@@ -49,18 +40,25 @@ body {
     align-items: center;
 }
 
-
 .header h1 {
     margin: 0;
 }
 
+.logout {
+    color: white;
 
-/* =========================
-   CONTAINER
-========================= */
+    text-decoration: none;
+
+    background: #075f68;
+
+    padding: 10px 16px;
+
+    border-radius: 8px;
+
+    font-weight: bold;
+}
 
 .container {
-
     max-width: 1250px;
 
     margin: 30px auto;
@@ -68,13 +66,7 @@ body {
     padding: 0 20px;
 }
 
-
-/* =========================
-   WELCOME
-========================= */
-
 .welcome {
-
     background: white;
 
     padding: 25px;
@@ -88,21 +80,13 @@ body {
     margin-bottom: 25px;
 }
 
-
 .welcome h2 {
-
     color: #087f8c;
 
     margin-top: 0;
 }
 
-
-/* =========================
-   STATS
-========================= */
-
 .stats {
-
     display: grid;
 
     grid-template-columns:
@@ -113,9 +97,7 @@ body {
     margin-bottom: 25px;
 }
 
-
 .stat {
-
     background: white;
 
     padding: 22px;
@@ -129,9 +111,7 @@ body {
         rgba(0,0,0,0.07);
 }
 
-
 .stat-number {
-
     font-size: 30px;
 
     font-weight: bold;
@@ -139,21 +119,13 @@ body {
     color: #087f8c;
 }
 
-
 .stat-title {
-
     color: #666;
 
     margin-top: 6px;
 }
 
-
-/* =========================
-   APPOINTMENTS
-========================= */
-
-.appointments {
-
+.card {
     background: white;
 
     padding: 25px;
@@ -167,27 +139,17 @@ body {
     margin-bottom: 25px;
 }
 
-
-.appointments h2 {
-
+.card h2 {
     color: #087f8c;
 
     margin-top: 0;
 }
 
-
-/* =========================
-   TABLE
-========================= */
-
 .table-container {
-
     overflow-x: auto;
 }
 
-
 table {
-
     width: 100%;
 
     border-collapse: collapse;
@@ -195,9 +157,7 @@ table {
     margin-top: 15px;
 }
 
-
 th {
-
     background: #087f8c;
 
     color: white;
@@ -205,34 +165,20 @@ th {
     padding: 13px;
 
     text-align: left;
-
-    white-space: nowrap;
 }
 
-
 td {
-
     padding: 13px;
 
     border-bottom:
         1px solid #ddd;
-
-    white-space: nowrap;
 }
 
-
 tr:hover {
-
     background: #f4fbfc;
 }
 
-
-/* =========================
-   STATUS
-========================= */
-
 .status {
-
     background: #e3f7e8;
 
     color: #197333;
@@ -246,13 +192,7 @@ tr:hover {
     font-weight: bold;
 }
 
-
-/* =========================
-   VIEW BUTTON
-========================= */
-
 .view-btn {
-
     display: inline-block;
 
     background: #087f8c;
@@ -270,19 +210,7 @@ tr:hover {
     font-weight: bold;
 }
 
-
-.view-btn:hover {
-
-    background: #06656d;
-}
-
-
-/* =========================
-   EMPTY
-========================= */
-
 .empty {
-
     text-align: center;
 
     padding: 30px;
@@ -290,13 +218,7 @@ tr:hover {
     color: #777;
 }
 
-
-/* =========================
-   NAVIGATION BUTTONS
-========================= */
-
 .navigation {
-
     display: flex;
 
     flex-wrap: wrap;
@@ -306,9 +228,7 @@ tr:hover {
     margin-top: 20px;
 }
 
-
 .nav-btn {
-
     display: inline-block;
 
     background: #087f8c;
@@ -324,59 +244,39 @@ tr:hover {
     font-weight: bold;
 }
 
-
 .nav-btn:hover {
-
     background: #06656d;
 }
 
-
 .home-btn {
-
     background: #12343b;
 }
 
-
-.home-btn:hover {
-
-    background: #0b252a;
+.emergency-btn {
+    background: #c62828;
 }
-
-
-/* =========================
-   MOBILE
-========================= */
 
 @media(max-width:750px) {
 
     .stats {
-
         grid-template-columns: 1fr;
     }
 
-
     .header {
-
         flex-direction: column;
 
-        gap: 8px;
+        gap: 12px;
 
         text-align: center;
     }
-
 }
 
 </style>
 
 </head>
 
-
 <body>
 
-
-<!-- =========================
-     HEADER
-========================= -->
 
 <div class="header">
 
@@ -388,19 +288,18 @@ tr:hover {
         👨‍⚕️ Doctor Dashboard
     </span>
 
+    <a
+        href="/doctor-logout"
+        class="logout"
+    >
+        Logout
+    </a>
+
 </div>
 
 
-<!-- =========================
-     MAIN CONTAINER
-========================= -->
-
 <div class="container">
 
-
-<!-- =========================
-     WELCOME
-========================= -->
 
 <div class="welcome">
 
@@ -409,17 +308,14 @@ tr:hover {
     </h2>
 
     <p>
-        Manage patient appointments and
-        review patient information from
-        one place.
+        Manage patient appointments,
+        review patient information,
+        emergency requests and analytics
+        from one place.
     </p>
 
 </div>
 
-
-<!-- =========================
-     STATISTICS
-========================= -->
 
 <div class="stats">
 
@@ -427,7 +323,7 @@ tr:hover {
     <div class="stat">
 
         <div class="stat-number">
-            0
+            {{ appointments|length if appointments else 0 }}
         </div>
 
         <div class="stat-title">
@@ -440,7 +336,7 @@ tr:hover {
     <div class="stat">
 
         <div class="stat-number">
-            0
+            {{ appointments|length if appointments else 0 }}
         </div>
 
         <div class="stat-title">
@@ -466,39 +362,127 @@ tr:hover {
 </div>
 
 
-<!-- =========================
-     APPOINTMENTS
-========================= -->
-
-<div class="appointments">
+<div class="card">
 
     <h2>
         📅 Patient Appointments
     </h2>
 
 
-    <div class="empty">
+    {% if appointments %}
 
-        📭 No appointments are available
-        in the static GitHub Pages version.
+    <div class="table-container">
 
-        <br><br>
+        <table>
 
-        Appointment data requires
-        the Flask/Python backend.
+            <thead>
+
+                <tr>
+
+                    <th>#</th>
+
+                    <th>Patient</th>
+
+                    <th>Phone</th>
+
+                    <th>Doctor</th>
+
+                    <th>Date</th>
+
+                    <th>Time</th>
+
+                    <th>Status</th>
+
+                    <th>Patient</th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+            {% for appointment in appointments %}
+
+                <tr>
+
+                    <td>
+                        {{ appointment[0] }}
+                    </td>
+
+                    <td>
+                        {{ appointment[1] }}
+                    </td>
+
+                    <td>
+                        {{ appointment[2] }}
+                    </td>
+
+                    <td>
+                        {{ appointment[3] }}
+                    </td>
+
+                    <td>
+                        {{ appointment[4] }}
+                    </td>
+
+                    <td>
+                        {{ appointment[5] }}
+                    </td>
+
+                    <td>
+
+                        <span class="status">
+                            {{ appointment[7] if appointment|length > 7 else "Booked" }}
+                        </span>
+
+                    </td>
+
+                    <td>
+
+                        <a
+                            class="view-btn"
+                            href="/patient-details/{{ appointment[0] }}"
+                        >
+                            View
+                        </a>
+
+                    </td>
+
+                </tr>
+
+            {% endfor %}
+
+            </tbody>
+
+        </table>
 
     </div>
 
+    {% else %}
 
-    <!-- =========================
-         NAVIGATION
-    ========================= -->
+    <div class="empty">
+
+        📭 No appointments are available.
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+
+<div class="card">
+
+    <h2>
+        🔗 Doctor Services
+    </h2>
+
 
     <div class="navigation">
 
-
         <a
-            href="index.html"
+            href="/"
             class="nav-btn home-btn"
         >
             🏠 Home
@@ -506,7 +490,7 @@ tr:hover {
 
 
         <a
-            href="patient.html"
+            href="/patient"
             class="nav-btn"
         >
             🩺 Patient
@@ -514,7 +498,7 @@ tr:hover {
 
 
         <a
-            href="appointment.html"
+            href="/appointment"
             class="nav-btn"
         >
             📅 Appointment
@@ -522,29 +506,34 @@ tr:hover {
 
 
         <a
-            href="analytics.html"
+            href="/analytics"
             class="nav-btn"
         >
-            📊 Data Analytics
+            📊 Analytics
         </a>
 
 
         <a
-            href="emergency-vehicle.html"
-            class="nav-btn"
+            href="/emergency-vehicle"
+            class="nav-btn emergency-btn"
         >
             🚑 Emergency Vehicle
         </a>
 
 
+        <a
+            href="/emergency-vehicles"
+            class="nav-btn emergency-btn"
+        >
+            📋 Emergency Requests
+        </a>
+
     </div>
 
-
 </div>
 
 
 </div>
-
 
 </body>
 
