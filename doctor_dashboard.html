@@ -10,11 +10,13 @@
 
 <title>Doctor Dashboard - SAVE LIFE</title>
 
+
 <style>
 
 * {
     box-sizing: border-box;
 }
+
 
 body {
 
@@ -27,6 +29,10 @@ body {
     color: #233;
 }
 
+
+/* =========================
+   HEADER
+========================= */
 
 .header {
 
@@ -45,10 +51,13 @@ body {
 
 
 .header h1 {
-
     margin: 0;
 }
 
+
+/* =========================
+   CONTAINER
+========================= */
 
 .container {
 
@@ -60,8 +69,11 @@ body {
 }
 
 
-.welcome,
-.appointments {
+/* =========================
+   WELCOME
+========================= */
+
+.welcome {
 
     background: white;
 
@@ -77,14 +89,17 @@ body {
 }
 
 
-.welcome h2,
-.appointments h2 {
+.welcome h2 {
 
     color: #087f8c;
 
     margin-top: 0;
 }
 
+
+/* =========================
+   STATS
+========================= */
 
 .stats {
 
@@ -133,6 +148,38 @@ body {
 }
 
 
+/* =========================
+   APPOINTMENTS
+========================= */
+
+.appointments {
+
+    background: white;
+
+    padding: 25px;
+
+    border-radius: 16px;
+
+    box-shadow:
+        0 5px 20px
+        rgba(0,0,0,0.08);
+
+    margin-bottom: 25px;
+}
+
+
+.appointments h2 {
+
+    color: #087f8c;
+
+    margin-top: 0;
+}
+
+
+/* =========================
+   TABLE
+========================= */
+
 .table-container {
 
     overflow-x: auto;
@@ -167,7 +214,8 @@ td {
 
     padding: 13px;
 
-    border-bottom: 1px solid #ddd;
+    border-bottom:
+        1px solid #ddd;
 
     white-space: nowrap;
 }
@@ -178,6 +226,10 @@ tr:hover {
     background: #f4fbfc;
 }
 
+
+/* =========================
+   STATUS
+========================= */
 
 .status {
 
@@ -194,6 +246,10 @@ tr:hover {
     font-weight: bold;
 }
 
+
+/* =========================
+   VIEW BUTTON
+========================= */
 
 .view-btn {
 
@@ -221,6 +277,10 @@ tr:hover {
 }
 
 
+/* =========================
+   EMPTY
+========================= */
+
 .empty {
 
     text-align: center;
@@ -231,11 +291,25 @@ tr:hover {
 }
 
 
-.back {
+/* =========================
+   NAVIGATION BUTTONS
+========================= */
 
-    display: inline-block;
+.navigation {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 12px;
 
     margin-top: 20px;
+}
+
+
+.nav-btn {
+
+    display: inline-block;
 
     background: #087f8c;
 
@@ -251,12 +325,35 @@ tr:hover {
 }
 
 
+.nav-btn:hover {
+
+    background: #06656d;
+}
+
+
+.home-btn {
+
+    background: #12343b;
+}
+
+
+.home-btn:hover {
+
+    background: #0b252a;
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
 @media(max-width:750px) {
 
     .stats {
 
         grid-template-columns: 1fr;
     }
+
 
     .header {
 
@@ -277,6 +374,10 @@ tr:hover {
 <body>
 
 
+<!-- =========================
+     HEADER
+========================= -->
+
 <div class="header">
 
     <h1>
@@ -290,8 +391,16 @@ tr:hover {
 </div>
 
 
+<!-- =========================
+     MAIN CONTAINER
+========================= -->
+
 <div class="container">
 
+
+<!-- =========================
+     WELCOME
+========================= -->
 
 <div class="welcome">
 
@@ -308,167 +417,134 @@ tr:hover {
 </div>
 
 
+<!-- =========================
+     STATISTICS
+========================= -->
+
 <div class="stats">
 
 
-<div class="stat">
+    <div class="stat">
 
-    <div class="stat-number">
-        {{ appointments|length }}
+        <div class="stat-number">
+            0
+        </div>
+
+        <div class="stat-title">
+            Total Appointments
+        </div>
+
     </div>
 
-    <div class="stat-title">
-        Total Appointments
+
+    <div class="stat">
+
+        <div class="stat-number">
+            0
+        </div>
+
+        <div class="stat-title">
+            Active Bookings
+        </div>
+
     </div>
+
+
+    <div class="stat">
+
+        <div class="stat-number">
+            🩺
+        </div>
+
+        <div class="stat-title">
+            SAVE LIFE Care
+        </div>
+
+    </div>
+
 
 </div>
 
 
-<div class="stat">
-
-    <div class="stat-number">
-        {{ booked_count }}
-    </div>
-
-    <div class="stat-title">
-        Active Bookings
-    </div>
-
-</div>
-
-
-<div class="stat">
-
-    <div class="stat-number">
-        🩺
-    </div>
-
-    <div class="stat-title">
-        SAVE LIFE Care
-    </div>
-
-</div>
-
-
-</div>
-
+<!-- =========================
+     APPOINTMENTS
+========================= -->
 
 <div class="appointments">
 
-<h2>
-    📅 Patient Appointments
-</h2>
+    <h2>
+        📅 Patient Appointments
+    </h2>
 
 
-{% if appointments %}
+    <div class="empty">
 
-<div class="table-container">
+        📭 No appointments are available
+        in the static GitHub Pages version.
 
-<table>
+        <br><br>
 
-<thead>
+        Appointment data requires
+        the Flask/Python backend.
 
-<tr>
-
-<th>Patient</th>
-<th>Phone</th>
-<th>Problem</th>
-<th>Doctor</th>
-<th>Date</th>
-<th>Time</th>
-<th>Status</th>
-<th>Patient Details</th>
-
-</tr>
-
-</thead>
+    </div>
 
 
-<tbody>
+    <!-- =========================
+         NAVIGATION
+    ========================= -->
 
-{% for appointment in appointments %}
-
-<tr>
-
-<td>
-    {{ appointment[1] }}
-</td>
-
-<td>
-    {{ appointment[2] }}
-</td>
-
-<td>
-    {{ appointment[3] }}
-</td>
-
-<td>
-    {{ appointment[4] }}
-</td>
-
-<td>
-    {{ appointment[5] }}
-</td>
-
-<td>
-    {{ appointment[6] }}
-</td>
-
-<td>
-
-<span class="status">
-    {{ appointment[7] }}
-</span>
-
-</td>
-
-<td>
-
-<a
-    href="{{ url_for(
-        'patient_details',
-        patient_name=appointment[1],
-        phone=appointment[2]
-    ) }}"
-    class="view-btn"
->
-
-    👤 View Patient
-
-</a>
-
-</td>
-
-</tr>
-
-{% endfor %}
-
-</tbody>
-
-</table>
-
-</div>
+    <div class="navigation">
 
 
-{% else %}
-
-<div class="empty">
-
-    📭 No appointments have been booked yet.
-
-</div>
-
-{% endif %}
+        <a
+            href="index.html"
+            class="nav-btn home-btn"
+        >
+            🏠 Home
+        </a>
 
 
-<a href="/" class="back">
-    ← Back to Home
-</a>
+        <a
+            href="patient.html"
+            class="nav-btn"
+        >
+            🩺 Patient
+        </a>
+
+
+        <a
+            href="appointment.html"
+            class="nav-btn"
+        >
+            📅 Appointment
+        </a>
+
+
+        <a
+            href="analytics.html"
+            class="nav-btn"
+        >
+            📊 Data Analytics
+        </a>
+
+
+        <a
+            href="emergency-vehicle.html"
+            class="nav-btn"
+        >
+            🚑 Emergency Vehicle
+        </a>
+
+
+    </div>
 
 
 </div>
 
+
 </div>
+
 
 </body>
 
