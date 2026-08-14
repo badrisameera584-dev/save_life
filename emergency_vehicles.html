@@ -5,7 +5,8 @@
 
     <meta charset="UTF-8">
 
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
     <title>Emergency Vehicle Requests | SAVE LIFE</title>
 
@@ -18,22 +19,33 @@
         body {
             margin: 0;
             font-family: Arial, sans-serif;
+
             min-height: 100vh;
-            background: linear-gradient(135deg, #f8fafc, #eef4f8);
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #f8fafc,
+                    #eef4f8
+                );
+
             padding: 24px;
+
             color: #333;
         }
 
         .page {
-            max-width: 1100px;
+            max-width: 1200px;
             margin: 0 auto;
         }
 
         .header {
             display: flex;
             flex-wrap: wrap;
+
             justify-content: space-between;
             align-items: center;
+
             margin-bottom: 24px;
         }
 
@@ -44,23 +56,29 @@
         }
 
         .header p {
-            margin: 4px 0 0;
+            margin: 6px 0 0;
             color: #555;
         }
 
         .actions {
             display: flex;
-            gap: 12px;
+            gap: 10px;
+
             flex-wrap: wrap;
-            margin-top: 16px;
+
+            margin-top: 15px;
         }
 
         .button,
         .back-link {
             display: inline-block;
+
             text-decoration: none;
+
             padding: 12px 20px;
+
             border-radius: 10px;
+
             font-weight: bold;
         }
 
@@ -69,55 +87,65 @@
             color: white;
         }
 
-        .button:hover,
-        .back-link:hover {
-            opacity: 0.95;
-        }
-
         .back-link {
-            background: #fff;
+            background: white;
+
             border: 1px solid #ccc;
+
             color: #444;
         }
 
         .table-wrap {
             overflow-x: auto;
+
             background: white;
+
             border-radius: 18px;
-            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.08);
+
+            box-shadow:
+                0 12px 35px
+                rgba(0, 0, 0, 0.08);
+
             padding: 20px;
         }
 
         table {
             width: 100%;
+
             border-collapse: collapse;
-            min-width: 720px;
+
+            min-width: 900px;
         }
 
         th,
         td {
             text-align: left;
+
             padding: 14px 16px;
-            border-bottom: 1px solid #edf2f7;
+
+            border-bottom:
+                1px solid #edf2f7;
         }
 
         th {
             background: #f5f7fb;
-            color: #555;
-            font-weight: 700;
-        }
 
-        tr:last-child td {
-            border-bottom: none;
+            color: #555;
+
+            font-weight: 700;
         }
 
         .status {
             display: inline-flex;
+
             align-items: center;
-            gap: 6px;
+
             padding: 8px 12px;
+
             border-radius: 999px;
+
             font-size: 13px;
+
             font-weight: 700;
         }
 
@@ -133,89 +161,223 @@
 
         .empty-state {
             padding: 40px;
+
             text-align: center;
+
             color: #555;
         }
 
         .empty-state strong {
             display: block;
+
             margin-bottom: 12px;
+
             font-size: 20px;
         }
 
-        @media (max-width: 780px) {
+        .navigation {
+            text-align: center;
+
+            margin-top: 25px;
+        }
+
+        .navigation a {
+            display: inline-block;
+
+            margin: 5px;
+
+            padding: 10px 18px;
+
+            background: #087f8c;
+
+            color: white;
+
+            border-radius: 8px;
+
+            text-decoration: none;
+
+            font-weight: bold;
+        }
+
+        @media(max-width:780px) {
+
             .header {
                 flex-direction: column;
                 align-items: flex-start;
             }
 
-            .actions {
-                width: 100%;
-            }
         }
+
     </style>
 
 </head>
 
 <body>
 
-    <div class="page">
+<div class="page">
 
-        <div class="header">
-            <div>
-                <h1>Emergency Vehicle Requests</h1>
-                <p>Review and manage recent emergency transport bookings.</p>
-            </div>
-            <div class="actions">
-                <a class="button" href="/emergency-vehicle">New Booking</a>
-                <a class="back-link" href="/patient">Back to Patient Page</a>
-            </div>
+    <div class="header">
+
+        <div>
+
+            <h1>
+                🚑 Emergency Vehicle Requests
+            </h1>
+
+            <p>
+                Review recent emergency transportation bookings.
+            </p>
+
         </div>
 
-        <div class="table-wrap">
-            {% if vehicles %}
-            <table>
-                <thead>
-                    <tr>
-                        <th>#</th>
-                        <th>Patient</th>
-                        <th>Contact</th>
-                        <th>Vehicle</th>
-                        <th>From</th>
-                        <th>To</th>
-                        <th>Date</th>
-                        <th>Time</th>
-                        <th>Status</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {% for vehicle in vehicles %}
-                    <tr>
-                        <td>{{ vehicle[0] }}</td>
-                        <td>{{ vehicle[1] }}</td>
-                        <td>{{ vehicle[2] }}</td>
-                        <td>{{ vehicle[3] }}</td>
-                        <td>{{ vehicle[4] }}</td>
-                        <td>{{ vehicle[5] }}</td>
-                        <td>{{ vehicle[6] }}</td>
-                        <td>{{ vehicle[7] }}</td>
-                        <td>
-                            <span class="status status-requested">{{ vehicle[9] }}</span>
-                        </td>
-                    </tr>
-                    {% endfor %}
-                </tbody>
-            </table>
-            {% else %}
-            <div class="empty-state">
-                <strong>No emergency vehicle requests yet.</strong>
-                <p>Submit a new request using the booking form.</p>
-            </div>
-            {% endif %}
+
+        <div class="actions">
+
+            <a
+                class="button"
+                href="/emergency-vehicle"
+            >
+                🚑 New Booking
+            </a>
+
+            <a
+                class="back-link"
+                href="/doctor-dashboard"
+            >
+                👨‍⚕️ Doctor Dashboard
+            </a>
+
         </div>
 
     </div>
 
-</body>
 
+    <div class="table-wrap">
+
+        {% if vehicles %}
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>#</th>
+                    <th>Patient</th>
+                    <th>Contact</th>
+                    <th>Vehicle</th>
+                    <th>From</th>
+                    <th>To</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Status</th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                {% for vehicle in vehicles %}
+
+                <tr>
+
+                    <td>
+                        {{ vehicle[0] }}
+                    </td>
+
+                    <td>
+                        {{ vehicle[1] }}
+                    </td>
+
+                    <td>
+                        {{ vehicle[2] }}
+                    </td>
+
+                    <td>
+                        {{ vehicle[3] }}
+                    </td>
+
+                    <td>
+                        {{ vehicle[4] }}
+                    </td>
+
+                    <td>
+                        {{ vehicle[5] }}
+                    </td>
+
+                    <td>
+                        {{ vehicle[6] }}
+                    </td>
+
+                    <td>
+                        {{ vehicle[7] }}
+                    </td>
+
+                    <td>
+
+                        <span class="status status-requested">
+                            {{ vehicle[9] }}
+                        </span>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+        {% else %}
+
+        <div class="empty-state">
+
+            <strong>
+                No emergency vehicle requests yet.
+            </strong>
+
+            <p>
+                Submit a new request using the booking form.
+            </p>
+
+            <a
+                href="/emergency-vehicle"
+                class="button"
+            >
+                🚑 Create Booking
+            </a>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+
+    <div class="navigation">
+
+        <a href="/">
+            🏠 Home
+        </a>
+
+        <a href="/patient">
+            🩺 Patient
+        </a>
+
+        <a href="/appointment">
+            📅 Appointment
+        </a>
+
+        <a href="/analytics">
+            📊 Analytics
+        </a>
+
+    </div>
+
+</div>
+
+</body>
 </html>
